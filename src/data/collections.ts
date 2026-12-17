@@ -1,0 +1,71 @@
+/** Raccolte di figurine di Storia: scrittori, personaggi leggendari e generi letterari.
+ *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
+ *  mondo = scrittori, usa = personaggi, natura = generi. */
+export type Rarity = 'common' | 'rare' | 'legendary';
+export type AlbumId = 'mondo' | 'usa' | 'natura';
+export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
+export type Album = { id: AlbumId; cards: Card[] };
+
+export const DUPLICATE_XP: Record<Rarity, number> = { common: 5, rare: 10, legendary: 25 };
+export const DROP_WEIGHT: Record<Rarity, number> = { common: 10, rare: 6, legendary: 3 };
+/** Dopo questo numero di doppioni di fila, la figurina successiva è sicuramente nuova. */
+export const MAX_DUPLICATES_IN_A_ROW = 3;
+
+const make = (albumId: AlbumId, prefix: string, rows: [string, Rarity, number][]): Card[] =>
+  rows.map(([name, rarity, image], index) => ({ id: `${prefix}${String(index + 1).padStart(2, '0')}`, number: index + 1, name, rarity, image, albumId }));
+
+const mondo = make('mondo', 'm', [
+  ["Dante Alighieri", 'legendary', require('../../assets/cards/m01.jpg')],
+  ["William Shakespeare", 'legendary', require('../../assets/cards/m02.jpg')],
+  ["Miguel de Cervantes", 'rare', require('../../assets/cards/m03.jpg')],
+  ["Victor Hugo", 'rare', require('../../assets/cards/m04.jpg')],
+  ["Lev Tolstoj", 'rare', require('../../assets/cards/m05.jpg')],
+  ["Jane Austen", 'common', require('../../assets/cards/m06.jpg')],
+  ["Johann Wolfgang von Goethe", 'common', require('../../assets/cards/m07.jpg')],
+  ["Edgar Allan Poe", 'common', require('../../assets/cards/m08.jpg')],
+  ["Fëdor Dostoevskij", 'common', require('../../assets/cards/m09.jpg')],
+  ["Natsume Sōseki", 'common', require('../../assets/cards/m10.jpg')],
+]);
+
+const usa = make('usa', 'u', [
+  ["Ulisse", 'legendary', require('../../assets/cards/u01.jpg')],
+  ["Sherlock Holmes", 'legendary', require('../../assets/cards/u02.jpg')],
+  ["Amleto", 'rare', require('../../assets/cards/u03.jpg')],
+  ["Don Chisciotte", 'rare', require('../../assets/cards/u04.jpg')],
+  ["Dracula", 'rare', require('../../assets/cards/u05.jpg')],
+  ["Alice", 'common', require('../../assets/cards/u06.jpg')],
+  ["Pinocchio", 'common', require('../../assets/cards/u07.jpg')],
+  ["Capitano Achab", 'common', require('../../assets/cards/u08.jpg')],
+  ["Conte di Montecristo", 'common', require('../../assets/cards/u09.jpg')],
+  ["La creatura di Frankenstein", 'common', require('../../assets/cards/u10.jpg')],
+]);
+
+const natura = make('natura', 'n', [
+  ["Epica", 'legendary', require('../../assets/cards/n01.jpg')],
+  ["Fantasy", 'legendary', require('../../assets/cards/n02.jpg')],
+  ["Giallo", 'rare', require('../../assets/cards/n03.jpg')],
+  ["Fantascienza", 'rare', require('../../assets/cards/n04.jpg')],
+  ["Horror gotico", 'rare', require('../../assets/cards/n05.jpg')],
+  ["Poesia", 'common', require('../../assets/cards/n06.jpg')],
+  ["Romanzo storico", 'common', require('../../assets/cards/n07.jpg')],
+  ["Avventura", 'common', require('../../assets/cards/n08.jpg')],
+  ["Romanzo rosa", 'common', require('../../assets/cards/n09.jpg')],
+  ["Fiaba", 'common', require('../../assets/cards/n10.jpg')],
+]);
+
+/** Gli album entrano nell'estrazione giornaliera solo se elencati qui. */
+export const ALBUMS: Album[] = [
+  { id: 'mondo', cards: mondo },
+  { id: 'usa', cards: usa },
+  { id: 'natura', cards: natura },
+];
+export const TOTAL_CARDS = ALBUMS.reduce((sum, album) => sum + album.cards.length, 0);
+export const getAlbum = (id: AlbumId): Album => ALBUMS.find((album) => album.id === id) ?? ALBUMS[0];
+
+/** Avatar del profilo: uno per ogni album completato. 'none' = iniziale del nickname. */
+export type AvatarChoice = 'none' | AlbumId;
+export const AVATAR_IMAGES: Record<AlbumId, number> = {
+  mondo: require('../../assets/cards/avatar-mondo.png'),
+  usa: require('../../assets/cards/avatar-usa.png'),
+  natura: require('../../assets/cards/avatar-natura.png'),
+};

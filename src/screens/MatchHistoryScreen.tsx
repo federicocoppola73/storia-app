@@ -1,0 +1,120 @@
+import React, { useEffect, useState } from 'react';
+import { Pressable, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import type { User } from 'firebase/auth';
+import { collection, onSnapshot, orderBy, query, Timestamp } from 'firebase/firestore';
+import { kk } from '../theme/kk';
+import { LinearGradient } from 'expo-linear-gradient';
+import type { SupportedLocale } from '../i18n/locales';
+import { db } from '../services/firebase';
+
+type Props = { locale: SupportedLocale; authUser: User; onBack: () => void };
+type MatchResult = {
+  id: string; mode: string; points: number; correctAnswers: number;
+  totalQuestions: number; completedAt: Date | null;
+};
+
+const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
+  author: { it:'Autore ID', en:'Author ID', es:'Autor ID', fr:'Auteur ID', de:'Autoren-ID' },
+  book: { it:'Libro ID', en:'Book ID', es:'Libro ID', fr:'Livre ID', de:'Buch-ID' },
+  character: { it:'Personaggio ID', en:'Character ID', es:'Personaje ID', fr:'Personnage ID', de:'Figuren-ID' },
+  'chrono-author': { it:'Chrono Autore', en:'Chrono Author', es:'Chrono Autor', fr:'Chrono Auteur', de:'Chrono Autor' },
+  'chrono-book': { it:'Chrono Libro', en:'Chrono Book', es:'Chrono Libro', fr:'Chrono Livre', de:'Chrono Buch' },
+  'chrono-character': { it:'Chrono Personaggio', en:'Chrono Character', es:'Chrono Personaje', fr:'Chrono Personnage', de:'Chrono Figur' },
+  player: { it:'Giocatore', en:'Player', es:'Jugador', fr:'Joueur', de:'Spieler' },
+  club: { it:'Club', en:'Club', es:'Club', fr:'Club', de:'Verein' },
+  career: { it:'Carriera', en:'Career Path', es:'Trayectoria', fr:'Parcours', de:'Karriereweg' },
+  stadium: { it:'Stadio', en:'Stadium', es:'Estadio', fr:'Stade', de:'Stadion' },
+  coach: { it:'Allenatore', en:'Coach Path', es:'Entrenador', fr:'Entraîneur', de:'Trainer' },
+};
+
+export default function MatchHistoryScreen({ locale, authUser, onBack }: Props) {
+  const labels = ({
+    it:{ back:'INDIETRO',title:'CRONOLOGIA PARTITE',loading:'Caricamento cronologia…',error:'Impossibile caricare la cronologia. Riprova più tardi.',empty:'Non hai ancora completato partite.',correct:'corrette',unverified:'NON VERIFICATO',points:'pt',footer:'SEGUI GLI INDIZI. SCOPRI IL MONDO.' },
+    en:{ back:'BACK',title:'MATCH HISTORY',loading:'Loading match history…',error:'Unable to load match history. Please try again later.',empty:'You have not completed any matches yet.',correct:'correct',unverified:'UNVERIFIED',points:'pts',footer:'FOLLOW THE CLUES. EXPLORE THE WORLD.' },
+    es:{ back:'VOLVER',title:'HISTORIAL DE PARTIDAS',loading:'Cargando historial…',error:'No se pudo cargar el historial. Inténtalo más tarde.',empty:'Todavía no has completado ninguna partida.',correct:'correctas',unverified:'NO VERIFICADO',points:'pts',footer:'SIGUE LAS PISTAS. EXPLORA EL MUNDO.' },
+    fr:{ back:'RETOUR',title:'HISTORIQUE DES MATCHS',loading:'Chargement de l’historique…',error:'Impossible de charger l’historique. Réessayez plus tard.',empty:'Vous n’avez pas encore terminé de match.',correct:'correctes',unverified:'NON VÉRIFIÉ',points:'pts',footer:'SUIVEZ LES INDICES. EXPLOREZ LE MONDE.' },
+    de:{ back:'ZURÜCK',title:'SPIELVERLAUF',loading:'Spielverlauf wird geladen…',error:'Spielverlauf konnte nicht geladen werden. Bitte später erneut versuchen.',empty:'Du hast noch keine Spiele abgeschlossen.',correct:'richtig',unverified:'NICHT VERIFIZIERT',points:'Pkt.',footer:'FOLGE DEN HINWEISEN. ENTDECKE DIE WELT.' }
+  } as const)[locale];
+  const [results, setResults] = useState<MatchResult[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    setError(false);
+    const resultsQuery = query(
+      collection(db, 'users', authUser.uid, 'results'),
+      orderBy('completedAt', 'desc'),
+    );
+    return onSnapshot(resultsQuery, (snapshot) => {
+      setResults(snapshot.docs.map((item) => {
+        const data = item.data();
+        return {
+          id: item.id,
+          mode: typeof data.mode === 'string' ? data.mode : 'unknown',
+          points: typeof data.points === 'number' ? data.points : 0,
+          correctAnswers: typeof data.correctAnswers === 'number' ? data.correctAnswers : 0,
+          totalQuestions: typeof data.totalQuestions === 'number' ? data.totalQuestions : 10,
+          completedAt: data.completedAt instanceof Timestamp ? data.completedAt.toDate() : null,
+        };
+      }));
+      setLoading(false);
+      setError(false);
+    }, (snapshotError) => {
+      console.warn('Unable to load full match history from Firestore:', snapshotError);
+      setLoading(false);
+      setError(true);
+    });
+  }, [authUser.uid]);
+
+  const modeName = (mode: string) => MODE_LABELS[mode]?.[locale] ?? mode;
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="dark-content" />
+      <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+        <Pressable onPress={onBack} style={styles.back}>
+          <Text style={styles.backText}>‹  {labels.back}</Text>
+        </Pressable>
+        <Text style={styles.eyebrow}>STORIA</Text>
+        <Text style={styles.title}>{labels.title}</Text>
+        {loading ? <View style={styles.infoCard}><Text style={styles.infoText}>{labels.loading}</Text></View>
+          : error ? <View style={styles.infoCard}><Text style={styles.infoText}>{labels.error}</Text></View>
+          : results.length === 0 ? <View style={styles.infoCard}><Text style={styles.infoText}>{labels.empty}</Text></View>
+          : results.map((result) => (
+            <View key={result.id} style={styles.matchCard}>
+              <View style={styles.matchTop}>
+                <Text style={styles.matchMode}>{modeName(result.mode)}</Text>
+                <Text style={styles.matchPoints}>{result.points} {labels.points}</Text>
+              </View>
+              <Text style={styles.matchMeta}>
+                {result.correctAnswers}/{result.totalQuestions} {labels.correct}
+                {result.completedAt ? `  ·  ${result.completedAt.toLocaleDateString(locale === 'en' ? 'en-GB' : locale)}` : ''}
+              </Text>
+              <Text style={styles.verification}>{labels.unverified}</Text>
+            </View>
+          ))}
+        <Text style={styles.footer}>{labels.footer}</Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: kk.bgBottom },
+  container: { flexGrow: 1, padding: 22, paddingTop: (StatusBar.currentHeight ?? 0) + 12, paddingBottom: 56 },
+  back: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 24 },
+  backText: { color: kk.inkLink, fontSize: 14, fontWeight: '800' },
+  eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
+  title: { color: kk.ink, fontSize: 26, fontWeight: '900', marginTop: 6, marginBottom: 22 },
+  infoCard: { padding: 15, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder },
+  infoText: { color: kk.ink, fontSize: 12, lineHeight: 18 },
+  matchCard: { padding: 14, borderRadius: 14, backgroundColor: '#FDEBB4', borderWidth: 1, borderColor: kk.creamBorder, marginBottom: 9 },
+  matchTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  matchMode: { color: kk.ink, fontSize: 13, fontWeight: '900' },
+  matchPoints: { color: kk.inkAccent, fontSize: 14, fontWeight: '900' },
+  matchMeta: { color: kk.inkSoft, fontSize: 11, marginTop: 7 },
+  verification: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 0.8, marginTop: 8 },
+  footer: { color: kk.inkLink, fontSize: 9, fontWeight: '900', letterSpacing: 1.2, textAlign: 'center', marginTop: 8, paddingTop: 20 },
+});

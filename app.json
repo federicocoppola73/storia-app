@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Storia",
+    "slug": "storia",
+    "scheme": "storia",
+    "version": "0.1.0",
+    "locales": {
+      "it": "./locales/it.json",
+      "en": "./locales/en.json",
+      "es": "./locales/es.json",
+      "fr": "./locales/fr.json",
+      "de": "./locales/de.json"
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/brand/icon.png",
+    "splash": {
+      "image": "./assets/brand/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#E9BE62"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.storia.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.storia.app",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive-icon.png",
+        "backgroundColor": "#F4C542"
+      }
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "it",
+              "en",
+              "es",
+              "fr",
+              "de"
+            ]
+          }
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.509832104288-tigu292vhpv0ik6ib3gjr7so2606hefc"
+        }
+      ],
+      "expo-apple-authentication",
+      [
+        "expo-notifications",
+        {
+          "color": "#0B1830",
+          "defaultChannel": "duels"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9236b9b3-4303-4451-ae3e-231ef91546f8"
+      }
+    },
+    "owner": "fc.developer"
+  }
+}
