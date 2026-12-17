@@ -10,8 +10,8 @@ const TITLES: string[][] = [
   ['Studioso', 'Scholar', 'Erudito', 'Érudit', 'Gelehrter'],
   ['Archivista', 'Archivist', 'Archivista', 'Archiviste', 'Archivar'],
   ['Accademico', 'Academic', 'Académico', 'Académicien', 'Akademiker'],
-  ['Maestro della Storia', 'Master of History', 'Maestro de la Historia', 'Maître de l’Histoire', 'Meister der Geschichte'],
-  ['Custode della Storia', 'Keeper of History', 'Custodio de la Historia', 'Gardien de l’Histoire', 'Hüter der Geschichte'],
+  ['Maestro', 'Master', 'Maestro', 'Maître', 'Meister'],
+  ['Custode', 'Keeper', 'Custodio', 'Gardien', 'Hüter'],
 ];
 const LANG_INDEX: Record<SupportedLocale, number> = { it: 0, en: 1, es: 2, fr: 3, de: 4 };
 
