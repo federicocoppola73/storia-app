@@ -170,7 +170,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.brandRow}>
-            <Text style={styles.brand}>LIT<Text style={styles.brandAccent}>MYST</Text></Text>
+            <Text style={styles.brand}>CHRONICLE <Text style={styles.brandAccent}>HOUND</Text></Text>
             <Text style={styles.kicker}>{t.kicker}</Text>
           </View>
 
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: (StatusBar.currentHeight ?? 0) + 22, paddingBottom: 46, justifyContent: 'space-between' },
   brandRow: { alignItems: 'center' },
-  brand: { color: kk.ink, fontSize: 25, fontWeight: '900', letterSpacing: 2 },
+  brand: { color: kk.ink, fontSize: 23, fontWeight: '900', letterSpacing: 1.5 },
   brandAccent: { color: kk.inkAccent },
   kicker: { color: kk.inkSoft, fontSize: 9, fontWeight: '800', letterSpacing: 2, marginTop: 5 },
   hero: { alignItems: 'center', marginTop: 24, marginBottom: 20 },

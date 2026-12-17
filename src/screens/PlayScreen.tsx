@@ -26,12 +26,12 @@ type Props = {
 };
 
 const modes: { mode: PlayMode; lines: [string, string]; art: number; border: string; ratio: number }[] = [
-  { mode: 'author', lines: ['AUTHOR', 'ID'], art: img.modeAuthor, border: 'rgba(197,167,102,0.9)', ratio: 1.03 },
-  { mode: 'book', lines: ['BOOK', 'ID'], art: img.modeBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
-  { mode: 'character', lines: ['CHARACTER', 'ID'], art: img.modeCharacter, border: 'rgba(169,195,160,0.9)', ratio: 1.03 },
-  { mode: 'chrono-author', lines: ['CHRONO', 'AUTHOR'], art: img.modeChronoAuthor, border: 'rgba(197,167,102,0.9)', ratio: 1.03 },
-  { mode: 'chrono-book', lines: ['CHRONO', 'BOOK'], art: img.modeChronoBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
-  { mode: 'chrono-character', lines: ['CHRONO', 'CHARACTER'], art: img.modeChronoCharacter, border: 'rgba(169,195,160,0.9)', ratio: 1.03 },
+  { mode: 'author', lines: ['PERSON', 'ID'], art: img.modeAuthor, border: 'rgba(135,70,90,0.9)', ratio: 1.03 },
+  { mode: 'book', lines: ['WAR', 'ID'], art: img.modeBook, border: 'rgba(135,145,132,0.95)', ratio: 1.03 },
+  { mode: 'character', lines: ['EVENT', 'ID'], art: img.modeCharacter, border: 'rgba(195,161,93,0.95)', ratio: 1.03 },
+  { mode: 'chrono-author', lines: ['CHRONO', 'PERSON'], art: img.modeChronoAuthor, border: 'rgba(135,70,90,0.9)', ratio: 1.03 },
+  { mode: 'chrono-book', lines: ['CHRONO', 'WAR'], art: img.modeChronoBook, border: 'rgba(135,145,132,0.95)', ratio: 1.03 },
+  { mode: 'chrono-character', lines: ['CHRONO', 'EVENT'], art: img.modeChronoCharacter, border: 'rgba(195,161,93,0.95)', ratio: 1.03 },
 ];
 
 export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPress }: Props) {
