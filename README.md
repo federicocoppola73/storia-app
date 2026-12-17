@@ -4,7 +4,7 @@
 > Il testo qui sotto e il codice descrivono ancora LitMyst finche' non vengono adattati.
 >
 > **Valori segnaposto da sostituire** (non puntano all'infrastruttura di LitMyst):
-> - progetto Firebase: `.firebaserc`, `tools/prova-regole.js` (`chronicle-hound-firebase-project`); serve un progetto nuovo, `google-services.json`, `.env`;
+> - progetto Firebase: `.firebaserc`, `tools/prova-regole.js` (`chroniclehound`); serve un progetto nuovo, `google-services.json`, `.env`;
 > - `bundleIdentifier` e `package` in `app.json` (`com.chroniclehound.app`), nome e icona negli store;
 > - `SHARE_URL` in `src/data/badges.ts` e `web/index.html` (`https://fcdeveloperapps.github.io/chroniclehound/`; il QR `assets/ui/qr_chroniclehound.png` e' gia' rigenerato per questo indirizzo);
 > - icona, splash, copertine e colori in `assets/brand/` e `assets/ui/` sono ancora quelli di LitMyst;
