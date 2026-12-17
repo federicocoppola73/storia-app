@@ -118,7 +118,7 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
       {/* tournament banner */}
       {showTournament ? (
         <Pressable onPress={onOpenTournament} accessibilityRole="button" accessibilityLabel={t.tournament} style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
-        <View style={{ marginHorizontal: s(6), marginTop: s(15), height: s(90), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(190,110,255,0.75)', overflow: 'hidden' }}>
+        <View style={{ marginHorizontal: s(6), marginTop: s(15), height: s(90), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.8)', overflow: 'hidden' }}>
           <View style={{ flex: 1 }}>
             <Art source={img.bannerTournament} resizeMode="stretch" />
             <View style={{ position: 'absolute', left: s(134), right: s(10), top: s(10), alignItems: 'center' }}>
