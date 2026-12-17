@@ -56,8 +56,8 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
           <Image source={img.iconGear} resizeMode="contain" style={{ width: s(23), height: s(23) }} />
         </Pressable>
         <View style={{ position: 'absolute', left: s(22), top: s(108), width: s(232), transform: [{ rotate: '-5deg' }] }}>
-          <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.bold, fontSize: s(37), lineHeight: s(40), color: kk.ink }}>{t.welcome1}</KText>
-          <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.heavy, fontSize: s(45), lineHeight: s(46), color: kk.inkAccent, marginLeft: s(5) }}>{t.welcome2}</KText>
+          <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.bold, fontSize: s(37), lineHeight: s(40), color: '#F8F2E4', textShadowColor: 'rgba(30,12,18,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 }}>{t.welcome1}</KText>
+          <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.heavy, fontSize: s(45), lineHeight: s(46), color: '#E6CB8A', marginLeft: s(5), textShadowColor: 'rgba(30,12,18,0.55)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 4 }}>{t.welcome2}</KText>
         </View>
         <LinearGradient colors={['rgba(187,152,76,0)', kk.yellow, kk.yellow, 'rgba(187,152,76,0)']} locations={[0, 0.2, 0.75, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: s(66), top: s(188), width: s(160), height: s(6), borderRadius: s(3), transform: [{ rotate: '-9deg' }] }} />
       </View>
