@@ -57,7 +57,7 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
 
       {/* daily challenge */}
       {dailyChallenge ? (
-        <View style={{ marginHorizontal: s(6), marginTop: s(8), borderRadius: s(24), borderWidth: 1.5, borderColor: 'rgba(210,150,170,0.55)', overflow: 'hidden' }}>
+        <View style={{ marginHorizontal: s(6), marginTop: s(8), borderRadius: s(24), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.7)', overflow: 'hidden' }}>
           <View style={{ minHeight: s(257) }}>
             <Art source={img.cardDailySfide} resizeMode="cover" />
             <LinearGradient colors={['rgba(38,17,24,0.92)', 'rgba(38,17,24,0.55)', 'rgba(38,17,24,0)']} locations={[0, 0.5, 0.74]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />

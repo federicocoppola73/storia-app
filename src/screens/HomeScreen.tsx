@@ -93,7 +93,7 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
 
       {/* DAILY CHALLENGE */}
       {dailyChallenge ? (
-        <LinearGradient colors={['#7BA26E', '#4D6A44', '#9A4561']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(7), marginTop: s(10), borderRadius: s(20), padding: s(2.5) }}>
+        <LinearGradient colors={['#D9BC78', '#B08F4B', '#7A3F52']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(7), marginTop: s(10), borderRadius: s(20), padding: s(2.5) }}>
           <View style={{ minHeight: s(194), borderRadius: s(17.5), overflow: 'hidden' }}>
             <Art source={img.cardDailyHome} resizeMode="cover" />
             <LinearGradient colors={['rgba(38,17,24,0.92)', 'rgba(38,17,24,0.6)', 'rgba(38,17,24,0)']} locations={[0, 0.5, 0.72]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
