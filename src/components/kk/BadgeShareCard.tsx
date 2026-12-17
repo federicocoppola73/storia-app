@@ -8,7 +8,7 @@ import { SHARE_URL, TIER_COLORS, badgeById, badgeImage, badgeTier, type BadgeId 
 import { KText } from './parts';
 import { kkCopy } from '../../i18n/kkCopy';
 
-const QR_IMAGE: number = require('../../../assets/ui/qr_storia.png');
+const QR_IMAGE: number = require('../../../assets/ui/qr_chroniclehound.png');
 
 /** Dimensioni logiche della scheda (9:16, adatta alle Storie). Viene catturata a 1080 x 1920. */
 export const SHARE_CARD_WIDTH = 360;
@@ -30,7 +30,7 @@ export default function BadgeShareCard({ badgeId, level, locale, nickname }: Pro
   const link = SHARE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return (
     <LinearGradient colors={[kk.bgTop, kk.bgLow, kk.bgBottom]} style={{ width: SHARE_CARD_WIDTH, height: SHARE_CARD_HEIGHT, paddingHorizontal: 28, paddingTop: 36, paddingBottom: 28, alignItems: 'center' }}>
-      <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 30, letterSpacing: 1, color: kk.navyText, textTransform: 'uppercase' }}>Storia</KText>
+      <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 30, letterSpacing: 1, color: kk.navyText, textTransform: 'uppercase' }}>Chronicle Hound</KText>
 
       <KText numberOfLines={2} style={{ marginTop: 34, textAlign: 'center', fontFamily: fonts.heavy, fontSize: 16, letterSpacing: 1.5, color: kk.ink, textTransform: 'uppercase' }}>{headline}</KText>
 
@@ -46,7 +46,7 @@ export default function BadgeShareCard({ badgeId, level, locale, nickname }: Pro
       <View style={{ marginTop: 'auto', alignSelf: 'stretch', alignItems: 'center', flexShrink: 0 }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 18, letterSpacing: 0.5, textAlign: 'center', color: kk.navyText }}>{kkCopy[locale].tagline}</KText>
         <View style={{ alignSelf: 'stretch', marginTop: 12, padding: 12, borderRadius: 14, backgroundColor: kk.card, borderWidth: 1, borderColor: 'rgba(96,150,215,0.38)', flexDirection: 'row', alignItems: 'center' }}>
-          {/* Codice QR fisso verso SHARE_URL (assets/ui/qr_storia.png): va rigenerato se l'indirizzo cambia. */}
+          {/* Codice QR fisso verso SHARE_URL (assets/ui/qr_chroniclehound.png): va rigenerato se l'indirizzo cambia. */}
           <Image source={QR_IMAGE} style={{ width: 92, height: 92, borderRadius: 8 }} />
           <View style={{ flex: 1, marginLeft: 12 }}>
             <KText style={{ fontFamily: fonts.semi, fontSize: 14, lineHeight: 18, color: kk.white }}>{t.invite}</KText>

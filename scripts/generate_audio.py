@@ -4,7 +4,7 @@
 Uso:  python3 scripts/generate_audio.py            -> scrive assets/audio/*.wav
 Serve: numpy, scipy.
 
-Il carattere sonoro e' pensato per Storia (libri, biblioteca, mistero): celesta e arpa pizzicata, pad caldo,
+Il carattere sonoro e' pensato per Chronicle Hound (libri, biblioteca, mistero): celesta e arpa pizzicata, pad caldo,
 tonalita' di re minore. Per un'altra app basta cambiare il dizionario THEME (note, tempo, timbri).
 """
 import os, wave

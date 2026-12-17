@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera i PNG 360x360 dei badge a livelli di Storia (modalità e podi dei tornei) (bronzo, argento, oro) in stile "mix":
+"""Genera i PNG 360x360 dei badge a livelli di Chronicle Hound (modalità e podi dei tornei) (bronzo, argento, oro) in stile "mix":
 scudo dritto, contorno blu scuro sottile, ombra netta, icona a tratto. Serve rsvg-convert.
 Uso: python3 scripts/generate_badges.py   (scrive in assets/ui/badges/)"""
 import math, subprocess, sys

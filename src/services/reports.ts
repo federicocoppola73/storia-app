@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 
 const ENDPOINT = process.env.EXPO_PUBLIC_REPORTS_URL ?? '';
 const SHARED_KEY = process.env.EXPO_PUBLIC_REPORTS_SHARED_KEY ?? '';
-const QUEUE_KEY = '@storia/report-queue';
-const DAILY_KEY = '@storia/report-daily-count';
+const QUEUE_KEY = '@chroniclehound/report-queue';
+const DAILY_KEY = '@chroniclehound/report-daily-count';
 const MAX_PER_DAY = 5;
 
 export type ReportCategory = 'crash' | 'quiz' | 'dati' | 'punti' | 'grafica' | 'suggerimento' | 'altro';
@@ -38,7 +38,7 @@ export async function submitReport(input: { category: ReportCategory; descriptio
   if (count >= MAX_PER_DAY) return 'limit';
   const report: Report = {
     id: `lm-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    app: 'Storia', chiave: SHARED_KEY, nickname: input.nickname.trim().slice(0, 24), categoria: input.category, descrizione: input.description.trim().slice(0, 3000),
+    app: 'Chronicle Hound', chiave: SHARED_KEY, nickname: input.nickname.trim().slice(0, 24), categoria: input.category, descrizione: input.description.trim().slice(0, 3000),
     email: input.email.trim().slice(0, 200), lingua: input.locale, versioneApp: input.appVersion,
     sistemaOperativo: `${Platform.OS} ${String(Platform.Version)}`, dispositivo: 'Dispositivo mobile',
   };

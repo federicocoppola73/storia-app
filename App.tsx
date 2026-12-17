@@ -65,7 +65,7 @@ import UpdateRequiredModal from './src/components/kk/UpdateRequiredModal';
 import { initSound, playSound, setMusicWanted } from './src/services/sound';
 import { checkUpdateRequired, type UpdateRequired } from './src/services/updateCheck';
 
-const LANGUAGE_KEY = '@storia/language';
+const LANGUAGE_KEY = '@chroniclehound/language';
 
 type Screen = 'splash' | 'gate' | 'home' | 'challenges' | 'play' | 'authorQuiz' | 'bookQuiz' | 'characterQuiz' | 'chronoQuiz' | 'settings' | 'profile' | 'matchHistory' | 'statistics' | 'leaderboard' | 'tournament' | 'duels' | 'collections' | 'badges';
 // Schermate in cui la musica NON suona: solo i quiz (i tre per autori/libri/personaggi e le modalità Chrono).
@@ -140,8 +140,8 @@ function AppContent() {
     (async () => {
       let first = true;
       try {
-        first = (await AsyncStorage.getItem('@storia/splash-seen')) !== '1';
-        if (first) await AsyncStorage.setItem('@storia/splash-seen', '1');
+        first = (await AsyncStorage.getItem('@chroniclehound/splash-seen')) !== '1';
+        if (first) await AsyncStorage.setItem('@chroniclehound/splash-seen', '1');
       } catch {}
       if (cancelled) return;
       splashTimer = setTimeout(() => setSplashDone(true), first ? 4000 : 2700);
@@ -451,7 +451,7 @@ function AppContent() {
     return (
       <View style={styles.splash}>
         <StatusBar hidden />
-        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="cover" accessibilityLabel="Storia" />
+        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="cover" accessibilityLabel="Chronicle Hound" />
         <Text style={styles.version}>{({it:'VERSIONE',en:'VERSION',es:'VERSIÓN',fr:'VERSION',de:'VERSION'} as const)[activeLocale]} {appConfig.expo.version}</Text>
       </View>
     );

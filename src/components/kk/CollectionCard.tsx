@@ -33,7 +33,7 @@ export default function CollectionCard({ card, locale }: { card: Card; locale: S
       {width > 0 ? (
         // Il contenitore interno riporta le coordinate al bordo esterno della scheda.
         <View style={{ position: 'absolute', left: -16 * u, top: -16 * u, width, height: width / CARD_RATIO }}>
-          {corner('left', 34, 30, '#FFFFFF', 'STORIA')}
+          {corner('left', 38, 24, '#FFFFFF', 'CHRONICLE HOUND')}
           {corner('right', 34, 30, edge, `${'★'.repeat(stars)}  ${t.rarity[card.rarity]}`)}
           <Image source={card.image} resizeMode="cover" style={{ position: 'absolute', left: 60 * u, top: 88 * u, width: 600 * u, height: 800 * u, borderWidth: 3 * u, borderColor: edge }} />
           {line(902, 54, '#FFFFFF', (text.name ?? card.name).toUpperCase(), fonts.condHeavy)}

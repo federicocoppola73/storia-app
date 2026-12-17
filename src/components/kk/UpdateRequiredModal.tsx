@@ -3,11 +3,11 @@ import { Linking, Modal, Pressable, StyleSheet, Text, View } from 'react-native'
 import type { SupportedLocale } from '../../i18n/locales';
 
 const COPY: Record<SupportedLocale, { title: string; body: string; button: string }> = {
-  it: { title: 'Aggiornamento necessario', body: 'È disponibile una nuova versione di Storia con domande, dati e funzioni nuove. Per continuare a giocare aggiorna l’app.', button: 'Aggiorna ora' },
-  en: { title: 'Update required', body: 'A new version of Storia is available with new questions, data and features. Please update the app to keep playing.', button: 'Update now' },
-  es: { title: 'Actualización necesaria', body: 'Hay una nueva versión de Storia con preguntas, datos y funciones nuevas. Actualiza la app para seguir jugando.', button: 'Actualizar ahora' },
-  fr: { title: 'Mise à jour nécessaire', body: 'Une nouvelle version de Storia est disponible, avec de nouvelles questions, données et fonctions. Mets l’app à jour pour continuer à jouer.', button: 'Mettre à jour' },
-  de: { title: 'Update erforderlich', body: 'Es gibt eine neue Version von Storia mit neuen Fragen, Daten und Funktionen. Bitte aktualisiere die App, um weiterzuspielen.', button: 'Jetzt aktualisieren' },
+  it: { title: 'Aggiornamento necessario', body: 'È disponibile una nuova versione di Chronicle Hound con domande, dati e funzioni nuove. Per continuare a giocare aggiorna l’app.', button: 'Aggiorna ora' },
+  en: { title: 'Update required', body: 'A new version of Chronicle Hound is available with new questions, data and features. Please update the app to keep playing.', button: 'Update now' },
+  es: { title: 'Actualización necesaria', body: 'Hay una nueva versión de Chronicle Hound con preguntas, datos y funciones nuevas. Actualiza la app para seguir jugando.', button: 'Actualizar ahora' },
+  fr: { title: 'Mise à jour nécessaire', body: 'Une nouvelle version de Chronicle Hound est disponible, avec de nouvelles questions, données et fonctions. Mets l’app à jour pour continuer à jouer.', button: 'Mettre à jour' },
+  de: { title: 'Update erforderlich', body: 'Es gibt eine neue Version von Chronicle Hound mit neuen Fragen, Daten und Funktionen. Bitte aktualisiere die App, um weiterzuspielen.', button: 'Jetzt aktualisieren' },
 };
 
 /** Finestra a tutto schermo che non si puo' chiudere: l'unica uscita e' lo store. */

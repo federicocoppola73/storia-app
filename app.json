@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Storia",
-    "slug": "storia",
-    "scheme": "storia",
+    "name": "Chronicle Hound",
+    "slug": "chronicle-hound",
+    "scheme": "chroniclehound",
     "version": "0.1.0",
     "locales": {
       "it": "./locales/it.json",
@@ -21,14 +21,14 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.storia.app",
+      "bundleIdentifier": "com.chroniclehound.app",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.storia.app",
+      "package": "com.chroniclehound.app",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-icon.png",

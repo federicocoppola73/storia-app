@@ -72,7 +72,7 @@ export default function StatisticsScreen({ locale, authUser, onBack }: Props) {
         <Pressable onPress={onBack} style={styles.back}>
           <Text style={styles.backText}>‹  {labels.back}</Text>
         </Pressable>
-        <Text style={styles.eyebrow}>STORIA</Text>
+        <Text style={styles.eyebrow}>CHRONICLE HOUND</Text>
         <Text style={styles.title}>{labels.title}</Text>
         <Text style={styles.subtitle}>{labels.subtitle}</Text>
 

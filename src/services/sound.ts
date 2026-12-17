@@ -11,7 +11,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
  * I file sono generati da scripts/generate_audio.py.
  */
 
-const SETTINGS_KEY = '@storia/sound-settings';
+const SETTINGS_KEY = '@chroniclehound/sound-settings';
 
 export type SoundSettings = { effects: boolean; music: boolean };
 let settings: SoundSettings = { effects: true, music: true };

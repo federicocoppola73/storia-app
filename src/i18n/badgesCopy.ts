@@ -22,8 +22,8 @@ type Copy = {
 const it: Copy = {
   back: 'INDIETRO', title: 'I TUOI BADGE', subtitle: 'Sblocca, mostra, condividi.', open: 'I MIEI BADGE', share: 'CONDIVIDI', close: 'CONTINUA',
   unlockedTitle: 'NUOVO BADGE!', locked: 'DA SBLOCCARE', unlockedBy: '{name} ha sbloccato', challenge: 'Riesci a fare meglio?',
-  invite: 'Sfida i tuoi amici su Storia. Scarica l’app e batti il mio punteggio.',
-  shareMessage: 'Ho sbloccato il badge {badge} su Storia! {link}',
+  invite: 'Sfida i tuoi amici su Chronicle Hound. Scarica l’app e batti il mio punteggio.',
+  shareMessage: 'Ho sbloccato il badge {badge} su Chronicle Hound! {link}',
   error: 'Impossibile caricare i badge. Riprova più tardi.',
   tiers: { bronze: 'Bronzo', silver: 'Argento', gold: 'Oro' },
   badges: {
@@ -46,8 +46,8 @@ const it: Copy = {
 const en: Copy = {
   back: 'BACK', title: 'YOUR BADGES', subtitle: 'Unlock, show off, share.', open: 'MY BADGES', share: 'SHARE', close: 'CONTINUE',
   unlockedTitle: 'NEW BADGE!', locked: 'LOCKED', unlockedBy: '{name} unlocked', challenge: 'Can you beat that?',
-  invite: 'Challenge your friends on Storia. Download the app and beat my score.',
-  shareMessage: 'I unlocked the {badge} badge on Storia! {link}',
+  invite: 'Challenge your friends on Chronicle Hound. Download the app and beat my score.',
+  shareMessage: 'I unlocked the {badge} badge on Chronicle Hound! {link}',
   error: 'Unable to load your badges. Try again later.',
   tiers: { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
   badges: {
@@ -70,8 +70,8 @@ const en: Copy = {
 const es: Copy = {
   back: 'VOLVER', title: 'TUS INSIGNIAS', subtitle: 'Desbloquea, presume, comparte.', open: 'MIS INSIGNIAS', share: 'COMPARTIR', close: 'CONTINUAR',
   unlockedTitle: '¡NUEVA INSIGNIA!', locked: 'BLOQUEADA', unlockedBy: '{name} ha desbloqueado', challenge: '¿Puedes superarlo?',
-  invite: 'Reta a tus amigos en Storia. Descarga la app y supera mi puntuación.',
-  shareMessage: '¡He desbloqueado la insignia {badge} en Storia! {link}',
+  invite: 'Reta a tus amigos en Chronicle Hound. Descarga la app y supera mi puntuación.',
+  shareMessage: '¡He desbloqueado la insignia {badge} en Chronicle Hound! {link}',
   error: 'No se pudieron cargar las insignias. Inténtalo más tarde.',
   tiers: { bronze: 'Bronce', silver: 'Plata', gold: 'Oro' },
   badges: {
@@ -94,8 +94,8 @@ const es: Copy = {
 const fr: Copy = {
   back: 'RETOUR', title: 'TES BADGES', subtitle: 'Débloque, montre, partage.', open: 'MES BADGES', share: 'PARTAGER', close: 'CONTINUER',
   unlockedTitle: 'NOUVEAU BADGE !', locked: 'VERROUILLÉ', unlockedBy: '{name} a débloqué', challenge: 'Fais-tu mieux ?',
-  invite: 'Défie tes amis sur Storia. Télécharge l’app et bats mon score.',
-  shareMessage: 'J’ai débloqué le badge {badge} sur Storia ! {link}',
+  invite: 'Défie tes amis sur Chronicle Hound. Télécharge l’app et bats mon score.',
+  shareMessage: 'J’ai débloqué le badge {badge} sur Chronicle Hound ! {link}',
   error: 'Impossible de charger les badges. Réessaie plus tard.',
   tiers: { bronze: 'Bronze', silver: 'Argent', gold: 'Or' },
   badges: {
@@ -118,8 +118,8 @@ const fr: Copy = {
 const de: Copy = {
   back: 'ZURÜCK', title: 'DEINE ABZEICHEN', subtitle: 'Freischalten, zeigen, teilen.', open: 'MEINE ABZEICHEN', share: 'TEILEN', close: 'WEITER',
   unlockedTitle: 'NEUES ABZEICHEN!', locked: 'GESPERRT', unlockedBy: '{name} hat freigeschaltet', challenge: 'Schaffst du das besser?',
-  invite: 'Fordere deine Freunde auf Storia heraus. Lade die App herunter und schlag meinen Punktestand.',
-  shareMessage: 'Ich habe das Abzeichen {badge} auf Storia freigeschaltet! {link}',
+  invite: 'Fordere deine Freunde auf Chronicle Hound heraus. Lade die App herunter und schlag meinen Punktestand.',
+  shareMessage: 'Ich habe das Abzeichen {badge} auf Chronicle Hound freigeschaltet! {link}',
   error: 'Abzeichen konnten nicht geladen werden. Bitte später erneut versuchen.',
   tiers: { bronze: 'Bronze', silver: 'Silber', gold: 'Gold' },
   badges: {

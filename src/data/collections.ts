@@ -1,4 +1,4 @@
-/** Raccolte di figurine di Storia: scrittori, personaggi leggendari e generi letterari.
+/** Raccolte di figurine di Chronicle Hound: scrittori, personaggi leggendari e generi letterari.
  *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
  *  mondo = scrittori, usa = personaggi, natura = generi. */
 export type Rarity = 'common' | 'rare' | 'legendary';

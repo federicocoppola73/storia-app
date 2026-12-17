@@ -81,7 +81,7 @@ export const STREAK_DAYS = 7;
  * Indirizzo inserito nel messaggio di condivisione.
  * DA SOSTITUIRE con la pagina di download (o i link agli store) quando saranno disponibili.
  */
-export const SHARE_URL = 'https://fcdeveloperapps.github.io/storia/';
+export const SHARE_URL = 'https://fcdeveloperapps.github.io/chroniclehound/';
 
 export const badgeById = (id: BadgeId): BadgeDef => BADGES.find((badge) => badge.id === id) ?? BADGES[0];
 export const isLeveled = (badge: BadgeDef): boolean => badge.thresholds !== null;

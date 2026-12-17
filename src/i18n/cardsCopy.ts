@@ -1,7 +1,7 @@
 import type { SupportedLocale } from './locales';
 import type { Rarity } from '../data/collections';
 
-/** Testi delle figurine di Storia: nome, ruolo e curiosità per lingua. Album: scrittori (m), personaggi (u), generi letterari (n). */
+/** Testi delle figurine di Chronicle Hound: nome, ruolo e curiosità per lingua. Album: scrittori (m), personaggi (u), generi letterari (n). */
 type CardsCopy = {
   rarity: Record<Rarity, string>;
   duplicateXp: (xp: number) => string;

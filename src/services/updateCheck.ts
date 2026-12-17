@@ -9,8 +9,8 @@
 import { Platform } from 'react-native';
 
 export const APP_UPDATE_URL = 'https://raw.githubusercontent.com/federicocoppola73/storia-data/main/app-update.json';
-const ANDROID_STORE_URL = 'https://play.google.com/store/apps/details?id=com.storia.app';
-const IOS_STORE_FALLBACK_URL = 'https://apps.apple.com/search?term=Storia';
+const ANDROID_STORE_URL = 'https://play.google.com/store/apps/details?id=com.chroniclehound.app';
+const IOS_STORE_FALLBACK_URL = 'https://apps.apple.com/search?term=Chronicle%20Hound';
 const TIMEOUT_MS = 8000;
 
 export type UpdateRequired = { minVersion: string; storeUrl: string };

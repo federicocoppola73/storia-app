@@ -40,7 +40,7 @@ export default function SettingsScreen({ locale, nickname, authUser, selectedLoc
       <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Pressable onPress={onBack} style={styles.back}><Text style={styles.backText}>‹  {t.settingsBack}</Text></Pressable>
-        <Text style={styles.eyebrow}>STORIA</Text>
+        <Text style={styles.eyebrow}>CHRONICLE HOUND</Text>
         <Text style={styles.title}>{t.settingsTitle}</Text>
 
         <Text style={styles.section}>{t.languageSection}</Text>

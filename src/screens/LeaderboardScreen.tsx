@@ -80,7 +80,7 @@ export default function LeaderboardScreen({ locale, uid, xp, points, countryCode
       <LinearGradient colors={[kk.bgTop, kk.bgMid, kk.bgLow, kk.bgBottom]} locations={[0, 0.3, 0.55, 1]} style={StyleSheet.absoluteFill} />
     <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
       <Pressable onPress={onBack} style={styles.back}><Text style={styles.backText}>‹  {copy.back}</Text></Pressable>
-      <Text style={styles.eyebrow}>STORIA</Text>
+      <Text style={styles.eyebrow}>CHRONICLE HOUND</Text>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.subtitle}>{subtitle}</Text>
       <View style={styles.tabs}>
