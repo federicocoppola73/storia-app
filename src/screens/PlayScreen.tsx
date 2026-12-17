@@ -26,12 +26,12 @@ type Props = {
 };
 
 const modes: { mode: PlayMode; lines: [string, string]; art: number; border: string; ratio: number }[] = [
-  { mode: 'author', lines: ['AUTHOR', 'ID'], art: img.modeAuthor, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
+  { mode: 'author', lines: ['AUTHOR', 'ID'], art: img.modeAuthor, border: 'rgba(197,167,102,0.9)', ratio: 1.03 },
   { mode: 'book', lines: ['BOOK', 'ID'], art: img.modeBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
-  { mode: 'character', lines: ['CHARACTER', 'ID'], art: img.modeCharacter, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
-  { mode: 'chrono-author', lines: ['CHRONO', 'AUTHOR'], art: img.modeChronoAuthor, border: 'rgba(255,170,70,0.9)', ratio: 1.03 },
+  { mode: 'character', lines: ['CHARACTER', 'ID'], art: img.modeCharacter, border: 'rgba(169,195,160,0.9)', ratio: 1.03 },
+  { mode: 'chrono-author', lines: ['CHRONO', 'AUTHOR'], art: img.modeChronoAuthor, border: 'rgba(197,167,102,0.9)', ratio: 1.03 },
   { mode: 'chrono-book', lines: ['CHRONO', 'BOOK'], art: img.modeChronoBook, border: 'rgba(205,150,255,0.9)', ratio: 1.03 },
-  { mode: 'chrono-character', lines: ['CHRONO', 'CHARACTER'], art: img.modeChronoCharacter, border: 'rgba(120,235,150,0.9)', ratio: 1.03 },
+  { mode: 'chrono-character', lines: ['CHRONO', 'CHARACTER'], art: img.modeChronoCharacter, border: 'rgba(169,195,160,0.9)', ratio: 1.03 },
 ];
 
 export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPress }: Props) {
@@ -43,8 +43,8 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
   const backdrop = (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={img.bgGiocaTop} resizeMode="cover" style={{ position: 'absolute', left: 0, top: s(-6), width: '100%', height: s(252) }} />
-      <LinearGradient colors={[kk.bgTop, 'rgba(251,235,181,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-10), height: s(46) }} />
-      <LinearGradient colors={['rgba(233,190,98,0)', kk.bgLow]} style={{ position: 'absolute', left: 0, right: 0, top: s(206), height: s(44) }} />
+      <LinearGradient colors={[kk.bgTop, 'rgba(232,223,200,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-10), height: s(46) }} />
+      <LinearGradient colors={['rgba(223,186,108,0)', kk.bgLow]} style={{ position: 'absolute', left: 0, right: 0, top: s(206), height: s(44) }} />
     </View>
   );
   const rows: (typeof modes)[number][][] = [];
@@ -87,7 +87,7 @@ export default function PlayScreen({ locale, hints, onStartMode, onBack, onTabPr
         <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink }}>{t.hintsLabel}</KText>
         <Image source={img.iconScissors} resizeMode="contain" style={{ width: s(24), height: s(24), marginLeft: s(9) }} />
         <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink, marginLeft: s(4) }}>50/50 × {hints.fiftyFifty}</KText>
-        <View style={{ width: 1.5, height: s(22), backgroundColor: 'rgba(120,80,20,0.45)', marginHorizontal: s(10) }} />
+        <View style={{ width: 1.5, height: s(22), backgroundColor: 'rgba(113,78,28,0.45)', marginHorizontal: s(10) }} />
         <Image source={img.iconBulb} resizeMode="contain" style={{ width: s(24), height: s(24) }} />
         <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: kk.ink, marginLeft: s(4) }}>{t.hintAnswer.charAt(0) + t.hintAnswer.slice(1).toLowerCase()} × {hints.revealAnswer}</KText>
       </LinearGradient>

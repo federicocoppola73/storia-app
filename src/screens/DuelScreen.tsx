@@ -264,11 +264,11 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
   );
   const label = (text: string) => <KText style={{ marginHorizontal: s(17), marginTop: s(14), marginBottom: s(6), fontFamily: fonts.condHeavy, fontSize: s(17), letterSpacing: 0.8, color: kk.inkSoft }}>{text}</KText>;
   const chip = (key: string, text: string, on: boolean, onPress: () => void, flex = true) => (
-    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(255,237,184,0.95)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : kk.creamBorder }}>
+    <Pressable key={key} onPress={onPress} accessibilityRole="button" style={{ flex: flex ? 1 : undefined, minHeight: s(42), paddingHorizontal: s(8), borderRadius: s(21), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(3), marginBottom: s(6), backgroundColor: on ? kk.yellowTop : 'rgba(234,225,205,0.95)', borderWidth: 1, borderColor: on ? 'rgba(225,211,180,0.7)' : kk.creamBorder }}>
       <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: on ? kk.navyText : kk.ink }}>{text}</KText>
     </Pressable>
   );
-  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const inputStyle = { height: s(44), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#F2ECDF', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
   const modeName = (m: QuizMode) => MODES.find((x) => x.mode === m)?.name ?? m;
   const modeIcon = (m: QuizMode) => MODES.find((x) => x.mode === m)?.icon ?? '⚽';
 
@@ -277,7 +277,7 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
   ) : null;
 
   const guestCard = (
-    <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(200,130,0,0.75)' }}>
+    <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(133,107,51,0.75)' }}>
       <KText style={{ fontFamily: fonts.heavy, fontSize: s(17), color: kk.inkAccent }}>{c.guestTitle}</KText>
       <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(19), color: kk.inkSoft }}>{c.guestText}</KText>
       <Pressable onPress={() => onTabPress('profile')} accessibilityRole="button" style={{ marginTop: s(10), height: s(40), borderRadius: s(20), alignItems: 'center', justifyContent: 'center', backgroundColor: kk.yellowTop }}>
@@ -294,11 +294,11 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
     const theirScore = iAmChallenger ? duel.opponentResult : duel.challengerResult;
     const openCode = duel.status === 'open';
     const title = openCode ? (duel.pool === 'random' ? c.openRandom : c.openCode) : `${c.vs} ${other ?? '—'}`;
-    const color = outcome === 'win' ? '#1F7A2E' : outcome === 'loss' ? '#B3261E' : kk.inkAccent;
+    const color = outcome === 'win' ? '#445D3C' : outcome === 'loss' ? '#B3261E' : kk.inkAccent;
     const canPlay = bucket === 'toPlay' || bucket === 'inProgress';
     return (
       <Pressable key={duel.id} disabled={!canPlay || busy || !registered} onPress={() => (bucket === 'toPlay' ? confirmAndRespond(duel.id) : void respond(duel.id))} accessibilityRole={canPlay ? 'button' : undefined}>
-        <KCard cream style={{ marginHorizontal: s(15), marginBottom: s(8), padding: s(11), borderColor: canPlay ? 'rgba(200,130,0,0.75)' : kk.creamBorder }}>
+        <KCard cream style={{ marginHorizontal: s(15), marginBottom: s(8), padding: s(11), borderColor: canPlay ? 'rgba(133,107,51,0.75)' : kk.creamBorder }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <KText style={{ fontSize: s(24), marginRight: s(8) }}>{modeIcon(duel.mode)}</KText>
             <View style={{ flex: 1 }}>
@@ -366,10 +366,10 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
               </KCard>
             ) : (
               <>
-                <TextInput value={search} onChangeText={setSearch} placeholder={c.nickHint} placeholderTextColor="#8A7B55" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
+                <TextInput value={search} onChangeText={setSearch} placeholder={c.nickHint} placeholderTextColor="#867959" autoCapitalize="none" autoCorrect={false} style={inputStyle} />
                 {hits && hits.length === 0 ? <KText style={{ marginTop: s(8), fontFamily: fonts.semi, fontSize: s(14), color: kk.inkSoft }}>{c.noHits}</KText> : null}
                 {(hits ?? []).map((hit) => (
-                  <Pressable key={hit.uid} onPress={() => { setPicked(hit); setHits(null); }} accessibilityRole="button" style={{ minHeight: s(42), flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(120,80,20,0.25)' }}>
+                  <Pressable key={hit.uid} onPress={() => { setPicked(hit); setHits(null); }} accessibilityRole="button" style={{ minHeight: s(42), flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(113,78,28,0.25)' }}>
                     <KText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bold, fontSize: s(16), color: kk.ink }}>{flag(hit.countryCode)} {hit.nickname}</KText>
                   </Pressable>
                 ))}
@@ -390,7 +390,7 @@ export default function DuelScreen({ locale, uid, registered, onBack, onTabPress
         {header(c.join, () => { setView('hub'); setMessage(''); setPreview(null); })}
         {label(c.codeLabel)}
         <View style={{ marginHorizontal: s(15) }}>
-          <TextInput value={codeText} onChangeText={(v) => { setCodeText(normalizeDuelCode(v).slice(0, 8)); setPreview(null); }} placeholder="ABCD2345" placeholderTextColor="#8A7B55" autoCapitalize="characters" autoCorrect={false} maxLength={8} style={[inputStyle, { letterSpacing: 4, fontSize: s(20), textAlign: 'center' }]} />
+          <TextInput value={codeText} onChangeText={(v) => { setCodeText(normalizeDuelCode(v).slice(0, 8)); setPreview(null); }} placeholder="ABCD2345" placeholderTextColor="#867959" autoCapitalize="characters" autoCorrect={false} maxLength={8} style={[inputStyle, { letterSpacing: 4, fontSize: s(20), textAlign: 'center' }]} />
         </View>
         <View style={{ marginHorizontal: s(15), marginTop: s(12) }}>
           {busy ? <ActivityIndicator color={kk.inkAccent} /> : <YellowButton label={c.find} onPress={() => { if (codeText.length === 8) void findByCode(); else setMessage(c.notFound); }} />}

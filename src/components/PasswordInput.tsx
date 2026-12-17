@@ -7,7 +7,7 @@ type Props = Omit<TextInputProps, 'secureTextEntry' | 'style'> & {
 };
 
 /** Campo password con occhio per mostrare o nascondere il testo (icona disegnata con View, nessuna libreria). */
-export default function PasswordInput({ style, iconColor = '#6B5A33', ...rest }: Props) {
+export default function PasswordInput({ style, iconColor = '#675837', ...rest }: Props) {
   const [visible, setVisible] = useState(false);
   const flat = StyleSheet.flatten(style) ?? {};
   return (

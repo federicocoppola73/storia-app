@@ -17,7 +17,7 @@
     "splash": {
       "image": "./assets/brand/splash.png",
       "resizeMode": "cover",
-      "backgroundColor": "#E9BE62"
+      "backgroundColor": "#F1E8D5"
     },
     "ios": {
       "supportsTablet": false,
@@ -32,7 +32,7 @@
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-icon.png",
-        "backgroundColor": "#F4C542"
+        "backgroundColor": "#542B38"
       }
     },
     "plugins": [

@@ -5,13 +5,13 @@ export const LEVEL_TITLE_STARTS = [1, 6, 11, 31, 51, 71, 91];
 
 /** Titoli per fascia, nell'ordine it, en, es, fr, de. */
 const TITLES: string[][] = [
-  ['Lettore', 'Reader', 'Lector', 'Lecteur', 'Leser'],
-  ['Appassionato', 'Enthusiast', 'Aficionado', 'Passionné', 'Begeisterter'],
-  ['Conoscitore', 'Connoisseur', 'Conocedor', 'Connaisseur', 'Kenner'],
-  ['Bibliofilo', 'Bibliophile', 'Bibliófilo', 'Bibliophile', 'Bibliophiler'],
-  ['Studioso', 'Scholar', 'Estudioso', 'Érudit', 'Gelehrter'],
-  ['Letterato', 'Man of letters', 'Literato', 'Lettré', 'Literat'],
-  ['Maestro', 'Master', 'Maestro', 'Maître', 'Meister'],
+  ['Apprendista', 'Apprentice', 'Aprendiz', 'Apprenti', 'Lehrling'],
+  ['Cronista', 'Chronicler', 'Cronista', 'Chroniqueur', 'Chronist'],
+  ['Studioso', 'Scholar', 'Erudito', 'Érudit', 'Gelehrter'],
+  ['Archivista', 'Archivist', 'Archivista', 'Archiviste', 'Archivar'],
+  ['Accademico', 'Academic', 'Académico', 'Académicien', 'Akademiker'],
+  ['Maestro della Storia', 'Master of History', 'Maestro de la Historia', 'Maître de l’Histoire', 'Meister der Geschichte'],
+  ['Custode della Storia', 'Keeper of History', 'Custodio de la Historia', 'Gardien de l’Histoire', 'Hüter der Geschichte'],
 ];
 const LANG_INDEX: Record<SupportedLocale, number> = { it: 0, en: 1, es: 2, fr: 3, de: 4 };
 

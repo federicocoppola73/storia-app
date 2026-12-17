@@ -7,7 +7,7 @@ export const BADGE_IDS = ['kickoff', 'streak7', 'sharpshooter', 'duelist', 'coll
 export type BadgeId = (typeof BADGE_IDS)[number];
 export type BadgeTier = 'bronze' | 'silver' | 'gold';
 export const TIERS: BadgeTier[] = ['bronze', 'silver', 'gold'];
-export const TIER_COLORS: Record<BadgeTier, string> = { bronze: '#C98A4B', silver: '#C7CED6', gold: '#FFD21F' };
+export const TIER_COLORS: Record<BadgeTier, string> = { bronze: '#C08A54', silver: '#D2CBCD', gold: '#BB984C' };
 
 export type BadgeDef = {
   id: BadgeId;

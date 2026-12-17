@@ -42,8 +42,8 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
   const backdrop = (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={img.bgHomeTop} resizeMode="cover" style={{ position: 'absolute', left: 0, top: s(-3), width: '100%', height: s(224) }} />
-      <LinearGradient colors={[kk.bgTop, 'rgba(251,235,181,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
-      <LinearGradient colors={['rgba(244,214,138,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
+      <LinearGradient colors={[kk.bgTop, 'rgba(232,223,200,0)']} style={{ position: 'absolute', left: 0, right: 0, top: s(-6), height: s(34) }} />
+      <LinearGradient colors={['rgba(211,189,140,0)', kk.bgMid]} style={{ position: 'absolute', left: 0, right: 0, top: s(190), height: s(36) }} />
     </View>
   );
 
@@ -59,7 +59,7 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
           <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.bold, fontSize: s(37), lineHeight: s(40), color: kk.ink }}>{t.welcome1}</KText>
           <KText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={{ fontFamily: fonts.heavy, fontSize: s(45), lineHeight: s(46), color: kk.inkAccent, marginLeft: s(5) }}>{t.welcome2}</KText>
         </View>
-        <LinearGradient colors={['rgba(255,210,31,0)', kk.yellow, kk.yellow, 'rgba(255,210,31,0)']} locations={[0, 0.2, 0.75, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: s(66), top: s(188), width: s(160), height: s(6), borderRadius: s(3), transform: [{ rotate: '-9deg' }] }} />
+        <LinearGradient colors={['rgba(187,152,76,0)', kk.yellow, kk.yellow, 'rgba(187,152,76,0)']} locations={[0, 0.2, 0.75, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: s(66), top: s(188), width: s(160), height: s(6), borderRadius: s(3), transform: [{ rotate: '-9deg' }] }} />
       </View>
 
       {/* XP / LEVEL */}
@@ -93,10 +93,10 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
 
       {/* DAILY CHALLENGE */}
       {dailyChallenge ? (
-        <LinearGradient colors={['#46D739', '#0EA05B', '#1B7FC4']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(7), marginTop: s(10), borderRadius: s(20), padding: s(2.5) }}>
+        <LinearGradient colors={['#7BA26E', '#4D6A44', '#9A4561']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(7), marginTop: s(10), borderRadius: s(20), padding: s(2.5) }}>
           <View style={{ minHeight: s(194), borderRadius: s(17.5), overflow: 'hidden' }}>
             <Art source={img.cardDailyHome} resizeMode="cover" />
-            <LinearGradient colors={['rgba(3,22,52,0.92)', 'rgba(3,22,52,0.6)', 'rgba(3,22,52,0)']} locations={[0, 0.5, 0.72]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={['rgba(38,17,24,0.92)', 'rgba(38,17,24,0.6)', 'rgba(38,17,24,0)']} locations={[0, 0.5, 0.72]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
             <DailyBadge label={t.dailyBadge} width={216} height={43} fontSize={22} radius={s(17)} />
             <View style={{ paddingLeft: s(17), paddingTop: s(52), paddingBottom: s(8), paddingRight: s(160) }}>
               <KText style={{ fontFamily: fonts.bold, fontSize: s(24), lineHeight: s(26), color: kk.white }}>{pickText(dailyChallenge.title, locale)}</KText>
@@ -144,6 +144,6 @@ function HintCard({ s, icon, title, count, caption }: { s: (n: number) => number
 }
 
 const styles = StyleSheet.create({
-  gear: { position: 'absolute', backgroundColor: 'rgba(5,22,48,0.55)', alignItems: 'center', justifyContent: 'center' },
-  card: { borderWidth: 1, borderColor: kk.creamBorder, shadowColor: '#6B4A10', shadowOpacity: 0.22, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  gear: { position: 'absolute', backgroundColor: 'rgba(37,16,23,0.55)', alignItems: 'center', justifyContent: 'center' },
+  card: { borderWidth: 1, borderColor: kk.creamBorder, shadowColor: '#644817', shadowOpacity: 0.22, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
 });

@@ -109,7 +109,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
   const tab = (value: TournamentKind, label: string) => {
     const on = kind === value;
     return (
-      <Pressable key={value} onPress={() => setKind(value)} accessibilityRole="button" style={{ flex: 1, height: s(40), borderRadius: s(20), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(4), backgroundColor: on ? kk.yellowTop : 'rgba(255,237,184,0.95)', borderWidth: 1, borderColor: on ? 'rgba(255,240,150,0.7)' : kk.creamBorder }}>
+      <Pressable key={value} onPress={() => setKind(value)} accessibilityRole="button" style={{ flex: 1, height: s(40), borderRadius: s(20), alignItems: 'center', justifyContent: 'center', marginHorizontal: s(4), backgroundColor: on ? kk.yellowTop : 'rgba(234,225,205,0.95)', borderWidth: 1, borderColor: on ? 'rgba(225,211,180,0.7)' : kk.creamBorder }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(21), color: on ? kk.navyText : kk.ink }}>{label}</KText>
       </Pressable>
     );
@@ -129,7 +129,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
       </View>
 
       {!registered ? (
-        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(200,130,0,0.75)' }}>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13), borderColor: 'rgba(133,107,51,0.75)' }}>
           <KText style={{ fontFamily: fonts.heavy, fontSize: s(17), color: kk.inkAccent }}>{c.guestTitle}</KText>
           <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(19), color: kk.inkSoft }}>{c.guestText}</KText>
           <Pressable onPress={() => onTabPress('profile')} accessibilityRole="button" style={{ marginTop: s(10), height: s(40), borderRadius: s(20), alignItems: 'center', justifyContent: 'center', backgroundColor: kk.yellowTop }}>
@@ -139,7 +139,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
       ) : null}
 
       <KCard cream style={{ marginHorizontal: s(15), marginTop: s(12), padding: s(13) }}>
-        <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: period.active ? '#1F7A2E' : kk.inkAccent }}>{statusText}</KText>
+        <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: period.active ? '#445D3C' : kk.inkAccent }}>{statusText}</KText>
         <View style={{ marginTop: s(5), flexDirection: 'row', alignItems: 'flex-start' }}>
           <KText style={{ flex: 1, fontFamily: fonts.semi, fontSize: s(16.5), lineHeight: s(22), color: kk.inkSoft }}>{kind === 'weekend' ? c.weekendRule : c.weekRule}</KText>
           <Pressable onPress={() => setInfoOpen((v) => !v)} accessibilityRole="button" accessibilityLabel={c.infoTitle} hitSlop={8} style={{ marginLeft: s(8), width: s(26), height: s(26), borderRadius: s(13), alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: infoOpen ? kk.inkAccent : kk.inkSoft }}>
@@ -147,7 +147,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
           </Pressable>
         </View>
         {infoOpen ? (
-          <View style={{ marginTop: s(8), padding: s(10), borderRadius: s(10), backgroundColor: 'rgba(150,100,25,0.10)', borderWidth: 1, borderColor: kk.creamBorder }}>
+          <View style={{ marginTop: s(8), padding: s(10), borderRadius: s(10), backgroundColor: 'rgba(141,98,34,0.10)', borderWidth: 1, borderColor: kk.creamBorder }}>
             <KText style={{ fontFamily: fonts.heavy, fontSize: s(15), letterSpacing: 1, color: kk.inkAccent }}>{c.infoTitle}</KText>
             <KText style={{ marginTop: s(4), fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: kk.inkSoft }}>{kind === 'weekend' ? c.infoWeekend : c.infoWeek}</KText>
             <KText style={{ marginTop: s(6), fontFamily: fonts.semi, fontSize: s(15.5), lineHeight: s(21), color: kk.inkSoft }}>{c.infoPrizes}</KText>
@@ -207,7 +207,7 @@ export default function TournamentScreen({ locale, uid, registered, onBack, onTa
         {(top ?? []).map((entry, i) => {
           const me = entry.uid === uid;
           return (
-            <View key={entry.uid} style={{ flexDirection: 'row', alignItems: 'center', minHeight: s(40), borderBottomWidth: i === (top ?? []).length - 1 ? 0 : 1, borderBottomColor: 'rgba(120,80,20,0.25)', backgroundColor: me ? 'rgba(255,190,40,0.28)' : 'transparent' }}>
+            <View key={entry.uid} style={{ flexDirection: 'row', alignItems: 'center', minHeight: s(40), borderBottomWidth: i === (top ?? []).length - 1 ? 0 : 1, borderBottomColor: 'rgba(113,78,28,0.25)', backgroundColor: me ? 'rgba(189,155,82,0.28)' : 'transparent' }}>
               <KText style={{ width: s(38), fontFamily: fonts.heavy, fontSize: i < 3 ? s(20) : s(16), color: kk.ink }}>{i < 3 ? MEDALS[i] : `${i + 1}`}</KText>
               <KText numberOfLines={1} style={{ flex: 1, fontFamily: me ? fonts.heavy : fonts.bold, fontSize: s(16), color: me ? kk.inkAccent : kk.ink }}>{flag(entry.countryCode)} {entry.nickname}</KText>
               <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: kk.ink }}>{entry.score} {c.pts}</KText>

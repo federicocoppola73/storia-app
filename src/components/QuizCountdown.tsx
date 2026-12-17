@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     elevation: 100,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(5, 17, 34, 0.96)',
+    backgroundColor: 'rgba(27,12,17, 0.96)',
   },
   ready: {
     color: colors.iceBlue,

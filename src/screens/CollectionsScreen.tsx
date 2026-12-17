@@ -46,8 +46,8 @@ export default function CollectionsScreen({ locale, uid, onBack, onTabPress }: P
           {ALBUMS.map((tab) => {
             const active = tab.id === albumId;
             return (
-              <Pressable key={tab.id} onPress={() => setAlbumId(tab.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={{ paddingHorizontal: s(14), paddingVertical: s(8), borderRadius: s(18), borderWidth: 1, borderColor: active ? kk.yellow : kk.creamBorder, backgroundColor: active ? kk.yellow : '#FDEBB4' }}>
-                <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(17), color: active ? '#0B1E3A' : kk.ink }}>{t.albums[tab.id]}  {ownedCount(counts[tab.id] ?? {}, tab)}/{tab.cards.length}</KText>
+              <Pressable key={tab.id} onPress={() => setAlbumId(tab.id)} accessibilityRole="tab" accessibilityState={{ selected: active }} style={{ paddingHorizontal: s(14), paddingVertical: s(8), borderRadius: s(18), borderWidth: 1, borderColor: active ? kk.yellow : kk.creamBorder, backgroundColor: active ? kk.yellow : '#E9DFC8' }}>
+                <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(17), color: active ? '#2E171F' : kk.ink }}>{t.albums[tab.id]}  {ownedCount(counts[tab.id] ?? {}, tab)}/{tab.cards.length}</KText>
               </Pressable>
             );
           })}
@@ -75,11 +75,11 @@ export default function CollectionsScreen({ locale, uid, onBack, onTabPress }: P
                 return (
                   <View key={card.id} style={{ width: '33.333%', padding: s(4) }}>
                     <Pressable disabled={copies === 0} onPress={() => setSelected(card)} accessibilityRole="button" accessibilityLabel={copies > 0 ? card.name : `${card.number} ?`}>
-                      <View style={{ width: '100%', aspectRatio: CARD_RATIO, borderRadius: s(9), overflow: 'hidden', backgroundColor: copies > 0 ? 'transparent' : '#FDEBB4', borderWidth: copies > 0 ? 0 : 1, borderColor: kk.creamBorder, alignItems: 'center', justifyContent: 'center' }}>
+                      <View style={{ width: '100%', aspectRatio: CARD_RATIO, borderRadius: s(9), overflow: 'hidden', backgroundColor: copies > 0 ? 'transparent' : '#E9DFC8', borderWidth: copies > 0 ? 0 : 1, borderColor: kk.creamBorder, alignItems: 'center', justifyContent: 'center' }}>
                         {copies > 0 ? <CollectionCard card={card} locale={locale} /> : (
                           <>
-                            <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(44), color: '#B59A5E' }}>?</KText>
-                            <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), color: '#B59A5E' }}>N. {card.number}</KText>
+                            <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(44), color: '#AE9865' }}>?</KText>
+                            <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), color: '#AE9865' }}>N. {card.number}</KText>
                           </>
                         )}
                       </View>

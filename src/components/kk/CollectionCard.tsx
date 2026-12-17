@@ -9,9 +9,9 @@ import { DUPLICATE_XP, getAlbum, type Card, type Rarity } from '../../data/colle
 
 export const CARD_RATIO = 720 / 1120;
 const COLORS: Record<Rarity, { edge: string; fill: string; stars: number }> = {
-  common: { edge: '#CFE3D6', fill: '#143525', stars: 1 },
-  rare: { edge: '#9CC7FF', fill: '#0F2A4D', stars: 2 },
-  legendary: { edge: '#FFD75E', fill: '#3D2B00', stars: 3 },
+  common: { edge: '#D5E1D1', fill: '#202D1C', stars: 1 },
+  rare: { edge: '#E1BAC7', fill: '#3D1F29', stars: 2 },
+  legendary: { edge: '#CBB076', fill: '#29210F', stars: 3 },
 };
 
 /** Figurina disegnata dall'app: il disegno è un'immagine, i testi seguono la lingua scelta. */

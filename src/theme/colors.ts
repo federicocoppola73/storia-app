@@ -1,9 +1,9 @@
 export const colors = {
-  midnightNavy: '#0B1830',
-  surface: '#142947',
-  electricBlue: '#168DE0',
-  iceBlue: '#55B8FF',
+  midnightNavy: '#2A1820',
+  surface: '#3F1F2A',
+  electricBlue: '#7A4558',
+  iceBlue: '#C3A15D',
   white: '#FFFFFF',
-  muted: '#A9BDD8',
-  gold: '#FFC857',
+  muted: '#BFB4A6',
+  gold: '#C3A15D',
 } as const;

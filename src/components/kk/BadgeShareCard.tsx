@@ -45,7 +45,7 @@ export default function BadgeShareCard({ badgeId, level, locale, nickname }: Pro
 
       <View style={{ marginTop: 'auto', alignSelf: 'stretch', alignItems: 'center', flexShrink: 0 }}>
         <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: 18, letterSpacing: 0.5, textAlign: 'center', color: kk.navyText }}>{kkCopy[locale].tagline}</KText>
-        <View style={{ alignSelf: 'stretch', marginTop: 12, padding: 12, borderRadius: 14, backgroundColor: kk.card, borderWidth: 1, borderColor: 'rgba(96,150,215,0.38)', flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ alignSelf: 'stretch', marginTop: 12, padding: 12, borderRadius: 14, backgroundColor: kk.card, borderWidth: 1, borderColor: 'rgba(185,126,146,0.38)', flexDirection: 'row', alignItems: 'center' }}>
           {/* Codice QR fisso verso SHARE_URL (assets/ui/qr_chroniclehound.png): va rigenerato se l'indirizzo cambia. */}
           <Image source={QR_IMAGE} style={{ width: 92, height: 92, borderRadius: 8 }} />
           <View style={{ flex: 1, marginLeft: 12 }}>

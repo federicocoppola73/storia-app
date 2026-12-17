@@ -211,7 +211,7 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
               <Text style={styles.note}>{socialCopy[locale].intro}</Text>
               <Text style={styles.fieldLabel}>{copy.nickname}</Text>
-              <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#8A7B55" autoCapitalize="words" maxLength={24} style={styles.input} />
+              <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#867959" autoCapitalize="words" maxLength={24} style={styles.input} />
               <Text style={styles.fieldLabel}>{copy.nationality}</Text>
               <CountryPicker locale={locale} value={countryCode} onChange={setCountryCode} />
               <Pressable disabled={busy} onPress={submitSocialProfile} style={({ pressed }) => [styles.primaryButton, styles.formSubmit, pressed && styles.pressed, busy && styles.disabled]}>
@@ -227,21 +227,21 @@ export default function AuthScreen({ locale, onAuthenticated }: Props) {
               {mode === 'register' && (
                 <>
                   <Text style={styles.fieldLabel}>{copy.nickname}</Text>
-                  <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#8A7B55" autoCapitalize="words" maxLength={24} style={styles.input} />
+                  <TextInput value={nickname} onChangeText={setNickname} placeholder={copy.nickname} placeholderTextColor="#867959" autoCapitalize="words" maxLength={24} style={styles.input} />
                   <Text style={styles.fieldLabel}>{copy.nationality}</Text>
                   <CountryPicker locale={locale} value={countryCode} onChange={setCountryCode} />
                 </>
               )}
               <Text style={styles.fieldLabel}>{copy.email}</Text>
-              <TextInput value={email} onChangeText={setEmail} placeholder="name@example.com" placeholderTextColor="#8A7B55" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" style={styles.input} />
+              <TextInput value={email} onChangeText={setEmail} placeholder="name@example.com" placeholderTextColor="#867959" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} textContentType="emailAddress" style={styles.input} />
               {mode !== 'reset' && (
                 <>
                   <Text style={styles.fieldLabel}>{copy.password}</Text>
-                  <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" textContentType={mode === 'register' ? 'newPassword' : 'password'} style={styles.input} />
+                  <PasswordInput value={password} onChangeText={setPassword} placeholder="••••••••" placeholderTextColor="#867959" textContentType={mode === 'register' ? 'newPassword' : 'password'} style={styles.input} />
                   {mode === 'register' && (
                     <>
                       <Text style={styles.fieldLabel}>{copy.confirm}</Text>
-                      <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#8A7B55" textContentType="newPassword" style={styles.input} />
+                      <PasswordInput value={confirmPassword} onChangeText={setConfirmPassword} placeholder="••••••••" placeholderTextColor="#867959" textContentType="newPassword" style={styles.input} />
                     </>
                   )}
                 </>
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   kicker: { color: kk.inkSoft, fontSize: 9, fontWeight: '800', letterSpacing: 2, marginTop: 5 },
   hero: { alignItems: 'center', marginTop: 24, marginBottom: 20 },
   logoMark: { width: 120, height: 120, borderRadius: 28, marginBottom: 18 },
-  ballMark: { width: 66, height: 66, borderRadius: 22, backgroundColor: '#142F4D', borderWidth: 1, borderColor: '#28527A', alignItems: 'center', justifyContent: 'center', marginBottom: 22 },
+  ballMark: { width: 66, height: 66, borderRadius: 22, backgroundColor: '#3F222C', borderWidth: 1, borderColor: '#663C4A', alignItems: 'center', justifyContent: 'center', marginBottom: 22 },
   ball: { fontSize: 32 },
   eyebrow: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 2 },
   title: { color: kk.ink, fontSize: 30, lineHeight: 36, fontWeight: '900', textAlign: 'center', marginTop: 10 },
@@ -307,17 +307,17 @@ const styles = StyleSheet.create({
   actions: { gap: 12, marginTop: 8 },
   primaryButton: { minHeight: 54, borderRadius: 14, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   primaryText: { color: kk.navy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
-  guestButton: { minHeight: 54, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(150,100,25,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  guestButton: { minHeight: 54, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(141,98,34,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   guestText: { color: kk.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   secondaryButton: { minHeight: 52, borderRadius: 14, backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { color: kk.navy, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
-  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(150,100,25,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center' },
+  outlineButton: { minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: 'rgba(141,98,34,0.6)', backgroundColor: kk.creamA, alignItems: 'center', justifyContent: 'center' },
   outlineText: { color: kk.ink, fontSize: 13, fontWeight: '900', letterSpacing: 0.8 },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
-  orLine: { flex: 1, height: 1, backgroundColor: 'rgba(75,63,34,0.35)' },
+  orLine: { flex: 1, height: 1, backgroundColor: 'rgba(72,62,37,0.35)' },
   orText: { color: kk.inkSoft, fontSize: 10, fontWeight: '900', letterSpacing: 1.4 },
   googleButton: { minHeight: 52, borderRadius: 14, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  googleG: { color: '#4285F4', fontSize: 20, fontWeight: '900' },
+  googleG: { color: '#C3738E', fontSize: 20, fontWeight: '900' },
   googleText: { color: '#1F1F1F', fontSize: 13, fontWeight: '900', letterSpacing: 0.6 },
   appleButton: { minHeight: 52, borderRadius: 14, backgroundColor: '#000000', borderWidth: 1, borderColor: '#3A3A3A', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   appleMark: { color: '#FFFFFF', fontSize: 22 },
@@ -327,12 +327,12 @@ const styles = StyleSheet.create({
   backButton: { alignSelf: 'flex-start', paddingVertical: 3, marginBottom: 2 },
   backText: { color: kk.inkLink, fontSize: 12, fontWeight: '800' },
   fieldLabel: { color: kk.inkAccent, fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
-  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', color: kk.ink, paddingHorizontal: 14, fontSize: 14 },
+  input: { minHeight: 45, borderRadius: 12, borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#F2ECDF', color: kk.ink, paddingHorizontal: 14, fontSize: 14 },
   formSubmit: { marginTop: 8 },
   switchButton: { alignItems: 'center', paddingVertical: 10 },
   switchText: { color: kk.inkLink, fontSize: 12, fontWeight: '700' },
-  error: { color: '#7A3212', backgroundColor: '#FFF0D6', borderWidth: 1, borderColor: '#E8B96A', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center', marginTop: 2, marginBottom: 3 },
-  success: { color: '#1F5C2A', fontSize: 12, lineHeight: 17, fontWeight: '700', textAlign: 'center', marginTop: 4 },
+  error: { color: '#7A3212', backgroundColor: '#F3EEE2', borderWidth: 1, borderColor: '#DFB773', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center', marginTop: 2, marginBottom: 3 },
+  success: { color: '#374B30', fontSize: 12, lineHeight: 17, fontWeight: '700', textAlign: 'center', marginTop: 4 },
   footer: { color: kk.inkSoft, fontSize: 9, fontWeight: '900', letterSpacing: 1.4, textAlign: 'center', marginTop: 30 },
   pressed: { opacity: 0.82 },
   disabled: { opacity: 0.6 },

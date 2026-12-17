@@ -33,7 +33,7 @@ export default function LevelsModal({ visible, locale, level, onClose }: { visib
   const current = levelTier(level);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(1,10,24,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(17,8,11,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
           <KCard cream style={{ padding: s(18) }}>
             <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(34), color: kk.inkAccent, textAlign: 'center' }}>{TEXT.title[locale]}</KText>
@@ -44,7 +44,7 @@ export default function LevelsModal({ visible, locale, level, onClose }: { visib
                 const range = last ? `${start}+` : `${start}-${LEVEL_TITLE_STARTS[i + 1] - 1}`;
                 const here = i === current;
                 return (
-                  <View key={start} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: s(8), paddingHorizontal: s(12), marginBottom: s(6), borderRadius: s(12), borderWidth: 1.5, borderColor: here ? kk.inkAccent : 'transparent', backgroundColor: here ? 'rgba(140,90,20,0.16)' : 'rgba(0,0,0,0.045)' }}>
+                  <View key={start} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: s(8), paddingHorizontal: s(12), marginBottom: s(6), borderRadius: s(12), borderWidth: 1.5, borderColor: here ? kk.inkAccent : 'transparent', backgroundColor: here ? 'rgba(131,88,29,0.16)' : 'rgba(0,0,0,0.045)' }}>
                     <View style={{ flex: 1, paddingRight: s(8) }}>
                       <KText numberOfLines={1} style={{ fontFamily: fonts.heavy, fontSize: s(17), color: kk.ink }}>{levelTierTitle(i, locale)}</KText>
                       <KText style={{ fontFamily: fonts.semi, fontSize: s(13), color: kk.inkSoft }}>{TEXT.levels[locale]} {range}</KText>

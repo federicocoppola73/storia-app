@@ -27,9 +27,9 @@ export default function UpdateRequiredModal({ locale, storeUrl }: { locale: Supp
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#0B1830', alignItems: 'center', justifyContent: 'center', padding: 32 },
+  screen: { flex: 1, backgroundColor: '#27141A', alignItems: 'center', justifyContent: 'center', padding: 32 },
   title: { color: '#FFFFFF', fontSize: 26, fontWeight: '800', textAlign: 'center', marginBottom: 16 },
-  body: { color: '#C9D6E6', fontSize: 16, lineHeight: 23, textAlign: 'center', marginBottom: 32 },
-  button: { backgroundColor: '#2FD27A', borderRadius: 14, paddingVertical: 14, paddingHorizontal: 36 },
-  buttonText: { color: '#0B1830', fontSize: 17, fontWeight: '800' },
+  body: { color: '#DFD0D5', fontSize: 16, lineHeight: 23, textAlign: 'center', marginBottom: 32 },
+  button: { backgroundColor: '#739C65', borderRadius: 14, paddingVertical: 14, paddingHorizontal: 36 },
+  buttonText: { color: '#27141A', fontSize: 17, fontWeight: '800' },
 });

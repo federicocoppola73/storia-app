@@ -93,30 +93,30 @@ export function DeleteAccountModal({ locale, onClose }: { locale: SupportedLocal
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={busy ? () => undefined : onClose}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(2,10,24,0.82)', justifyContent: 'center', padding: s(22) }}>
+      <View style={{ flex: 1, backgroundColor: 'rgba(18,8,11,0.82)', justifyContent: 'center', padding: s(22) }}>
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }} keyboardShouldPersistTaps="handled">
           <KCard style={{ padding: s(20), borderColor: 'rgba(255,106,95,0.7)' }}>
             <KText style={{ textAlign: 'center', fontSize: s(38) }}>⚠️</KText>
             <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(34), color: '#FF6A5F' }}>{t.title}</KText>
-            <KText style={{ marginTop: s(10), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: '#D3E0F2' }}>{t.intro}</KText>
+            <KText style={{ marginTop: s(10), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(16), lineHeight: s(22), color: '#ECE6D9' }}>{t.intro}</KText>
             <View style={{ marginTop: s(12), gap: s(5) }}>
               {t.list.map((line) => (
-                <KText key={line} style={{ fontFamily: fonts.semi, fontSize: s(15), lineHeight: s(20), color: '#B9CCE6' }}>•  {line}</KText>
+                <KText key={line} style={{ fontFamily: fonts.semi, fontSize: s(15), lineHeight: s(20), color: '#DBC4CC' }}>•  {line}</KText>
               ))}
             </View>
-            {kind === 'guest' ? <KText style={{ marginTop: s(10), fontFamily: fonts.semi, fontSize: s(14), color: '#8FB0D6' }}>{t.guestNote}</KText> : null}
+            {kind === 'guest' ? <KText style={{ marginTop: s(10), fontFamily: fonts.semi, fontSize: s(14), color: '#C4A1AD' }}>{t.guestNote}</KText> : null}
             {kind === 'password' ? (
               <View style={{ marginTop: s(14) }}>
-                <KText style={{ marginBottom: s(6), fontFamily: fonts.bold, fontSize: s(14), color: '#8FB0D6' }}>{t.passwordLabel}</KText>
+                <KText style={{ marginBottom: s(6), fontFamily: fonts.bold, fontSize: s(14), color: '#C4A1AD' }}>{t.passwordLabel}</KText>
                 <PasswordInput
                   value={password}
                   onChangeText={setPassword}
                   editable={!busy}
-                  style={{ height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(96,150,215,0.45)', backgroundColor: 'rgba(4,28,60,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) }}
+                  style={{ height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: 'rgba(185,126,146,0.45)', backgroundColor: 'rgba(45,19,28,0.8)', paddingHorizontal: s(14), color: kk.white, fontFamily: fonts.semi, fontSize: s(16) }}
                 />
               </View>
             ) : null}
-            {kind === 'google' || kind === 'apple' ? <KText style={{ marginTop: s(10), fontFamily: fonts.semi, fontSize: s(14), color: '#8FB0D6' }}>{t.socialNote}</KText> : null}
+            {kind === 'google' || kind === 'apple' ? <KText style={{ marginTop: s(10), fontFamily: fonts.semi, fontSize: s(14), color: '#C4A1AD' }}>{t.socialNote}</KText> : null}
             {error ? <KText style={{ marginTop: s(10), fontFamily: fonts.bold, fontSize: s(15), color: '#FF6A5F', textAlign: 'center' }}>{error}</KText> : null}
             <Pressable
               onPress={() => void confirm()}
@@ -135,7 +135,7 @@ export function DeleteAccountModal({ locale, onClose }: { locale: SupportedLocal
             </Pressable>
             {!busy ? (
               <Pressable onPress={onClose} accessibilityRole="button" style={{ alignItems: 'center', paddingTop: s(14), paddingBottom: s(2) }}>
-                <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: '#55B8FF', textTransform: 'uppercase' }}>{t.cancel}</KText>
+                <KText style={{ fontFamily: fonts.bold, fontSize: s(16), color: '#CC889F', textTransform: 'uppercase' }}>{t.cancel}</KText>
               </Pressable>
             ) : null}
           </KCard>

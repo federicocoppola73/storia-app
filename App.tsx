@@ -529,7 +529,7 @@ function AppContent() {
 }
 
 const styles = StyleSheet.create({
-  splash: { flex: 1, backgroundColor: '#E9BE62', alignItems: 'center', justifyContent: 'center' },
+  splash: { flex: 1, backgroundColor: '#DFBA6C', alignItems: 'center', justifyContent: 'center' },
   splashImage: { width: '100%', height: '100%' },
-  version: { position: 'absolute', bottom: 72, color: '#4B3F22', fontSize: 11, fontWeight: '600', letterSpacing: 1.5 },
+  version: { position: 'absolute', bottom: 72, color: '#483E25', fontSize: 11, fontWeight: '600', letterSpacing: 1.5 },
 });
