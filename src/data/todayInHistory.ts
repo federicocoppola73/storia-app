@@ -69,7 +69,7 @@ function autoText(a: Auto, m: number, d: number, l: SupportedLocale): { title: s
     const sentence = l === 'en' ? `On ${when}, ${VERB[a.k][l](n)}.`
       : l === 'es' ? `El ${when}, ${VERB[a.k][l](n)}.`
       : l === 'de' ? `Am ${when} ${VERB[a.k][l](n)}.`
-      : `Le ${when}, ${VERB[a.k][l](n)}.`.replace(/^Le /, l === 'it' ? 'Il ' : 'Le ');
+      : `Le ${when}, ${VERB[a.k][l](n)}.`.replace(/^Le /, l === 'it' ? (d === 8 || d === 11 ? 'L’' : 'Il ') : 'Le ');
     return { title: t, text: sentence };
   }
   return { title: n, text: `${when}: ${n}.` };
