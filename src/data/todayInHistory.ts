@@ -3,6 +3,7 @@ import type { Localized } from './challenges';
 import { WORLD_FACTS, type WorldFact } from './todayInWorld';
 import { DAILY_FACTS, type DailyFact } from './dailyFacts';
 import OGGI from './oggi.json';
+import { getFacts } from '../services/factsData';
 
 /**
  * "Accadde oggi": il fatto del giorno dipende dalla data del calendario, non da un contatore.
@@ -10,9 +11,14 @@ import OGGI from './oggi.json';
  * storia-data/tools/genera_oggi.py), poi il giorno piu' vicino che ne ha uno.
  */
 type Kind = 'n' | 'm' | 'b' | 'e';   // nasce, muore, inizio di guerra o battaglia, evento
-type Auto = { y: number; k: Kind; q: string; n: Partial<Record<SupportedLocale, string>> };
+export type Auto = { y: number; k: Kind; q: string; n: Partial<Record<SupportedLocale, string>> };
 
-const AUTO = OGGI as unknown as Record<string, Auto[]>;
+export type AutoFacts = Record<string, Auto[]>;
+const BUNDLED_AUTO = OGGI as unknown as AutoFacts;
+/** Fatti scaricati se ci sono, altrimenti quelli inclusi nell'app. */
+const autoFacts = (): AutoFacts => getFacts()?.auto ?? BUNDLED_AUTO;
+const handFacts = (): WorldFact[] => getFacts()?.hand ?? WORLD_FACTS;
+const dailyFacts = (): DailyFact[] => getFacts()?.daily ?? DAILY_FACTS;
 const LANGS: SupportedLocale[] = ['it', 'en', 'es', 'fr', 'de'];
 
 const MONTHS: Record<SupportedLocale, string[]> = {
@@ -90,7 +96,7 @@ function nearestKey(m: number, d: number, has: (k: string) => boolean): string |
 }
 
 function pickAuto(k: string, year: number): { a: Auto; m: number; d: number } | null {
-  const list = AUTO[k];
+  const list = autoFacts()[k];
   if (!list?.length) return null;
   const [m, d] = k.split('-').map(Number);
   return { a: list[year % list.length], m, d };
@@ -110,24 +116,26 @@ function localizedAuto(a: Auto, m: number, d: number): WorldFact {
 /** "Oggi nel mondo": il fatto del giorno del calendario. */
 export function pickFactOfTheDay(now: Date = new Date()): WorldFact {
   const m = now.getMonth() + 1, d = now.getDate(), year = now.getFullYear();
-  const has = (k: string) => WORLD_FACTS.some(f => f.md === k) || !!AUTO[k]?.length;
+  const hand = handFacts(), auto = autoFacts();
+  const has = (k: string) => hand.some(f => f.md === k) || !!auto[k]?.length;
   const k = has(keyOf(m, d)) ? keyOf(m, d) : nearestKey(m, d, has);
   if (k) {
-    const hand = WORLD_FACTS.find(f => f.md === k);
-    if (hand) return hand;
+    const hs = hand.filter(f => f.md === k);
+    if (hs.length) return hs[year % hs.length];
     const au = pickAuto(k, year);
     if (au) return localizedAuto(au.a, au.m, au.d);
   }
-  return WORLD_FACTS[0];
+  return hand.find(f => f.md) ?? hand[0] ?? WORLD_FACTS[0];
 }
 
 /** Fatto del premio giornaliero per una data (mese 1-12, giorno 1-31). */
 export function dailyFactForDate(m: number, d: number, year: number): DailyFact {
-  const has = (k: string) => DAILY_FACTS.some(f => mdOfEventDate(f.eventDate) === k) || !!AUTO[k]?.length;
+  const hand = dailyFacts(), auto = autoFacts();
+  const has = (k: string) => hand.some(f => mdOfEventDate(f.eventDate) === k) || !!auto[k]?.length;
   const k = has(keyOf(m, d)) ? keyOf(m, d) : nearestKey(m, d, has);
   if (k) {
-    const hand = DAILY_FACTS.find(f => mdOfEventDate(f.eventDate) === k);
-    if (hand) return hand;
+    const hs = hand.filter(f => mdOfEventDate(f.eventDate) === k);
+    if (hs.length) return hs[year % hs.length];
     const au = pickAuto(k, year);
     if (au) {
       const it = autoText(au.a, au.m, au.d, 'it');
@@ -142,7 +150,7 @@ export function dailyFactForDate(m: number, d: number, year: number): DailyFact 
       };
     }
   }
-  return DAILY_FACTS[0];
+  return hand[0] ?? DAILY_FACTS[0];
 }
 
 /** Data leggibile per un eventDate AAAA-MM-GG (anche con anno negativo). */
