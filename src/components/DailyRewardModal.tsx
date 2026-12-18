@@ -90,9 +90,11 @@ export default function DailyRewardModal({ reward, locale, onClose }: { reward: 
                   <Text style={styles.factDate}>{formatEventDate(reward.fact.eventDate, locale)}</Text>
                   <Text style={styles.factTitle}>{factTitle}</Text>
                   <Text style={styles.factDescription}>{factDescription}</Text>
-                  <Pressable onPress={() => void Linking.openURL(reward.fact.sourceUrl)} accessibilityRole="link">
-                    <Text style={styles.source}>{t.source} ↗</Text>
-                  </Pressable>
+                  {reward.fact.sourceUrl ? (
+                    <Pressable onPress={() => void Linking.openURL(reward.fact.sourceUrl)} accessibilityRole="link">
+                      <Text style={styles.source}>{t.source} ↗</Text>
+                    </Pressable>
+                  ) : null}
                 </View>
               </View>
               <Text style={styles.tomorrow}>{t.tomorrow}</Text>

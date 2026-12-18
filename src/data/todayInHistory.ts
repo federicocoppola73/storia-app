@@ -128,14 +128,33 @@ export function pickFactOfTheDay(now: Date = new Date()): WorldFact {
   return hand.find(f => f.md) ?? hand[0] ?? WORLD_FACTS[0];
 }
 
-/** Fatto del premio giornaliero per una data (mese 1-12, giorno 1-31). */
+/** Un fatto scritto a mano ("Oggi nel mondo") in forma di fatto del premio (il premio mostra solo italiano e inglese). */
+function handAsDaily(f: WorldFact): DailyFact {
+  const sign = f.year < 0 ? '-' : '';
+  return {
+    id: `mano-${f.md}-${f.year}`,
+    category: 'event',
+    eventDate: `${sign}${String(Math.abs(f.year)).padStart(4, '0')}-${f.md}`,
+    title: f.title.it, titleEn: f.title.en, description: f.text.it, descriptionEn: f.text.en,
+    sourceUrl: '',
+  };
+}
+
+/**
+ * Fatto del premio giornaliero per una data (mese 1-12, giorno 1-31).
+ * Pesca tra i fatti del premio e quelli scritti a mano di quel giorno; l'indice e' spostato di uno rispetto alla home,
+ * cosi' nello stesso giorno premio e "Oggi nel mondo" non mostrano lo stesso fatto.
+ */
 export function dailyFactForDate(m: number, d: number, year: number): DailyFact {
-  const hand = dailyFacts(), auto = autoFacts();
-  const has = (k: string) => hand.some(f => mdOfEventDate(f.eventDate) === k) || !!auto[k]?.length;
+  const daily = dailyFacts(), hand = handFacts(), auto = autoFacts();
+  const has = (k: string) => daily.some(f => mdOfEventDate(f.eventDate) === k) || hand.some(f => f.md === k) || !!auto[k]?.length;
   const k = has(keyOf(m, d)) ? keyOf(m, d) : nearestKey(m, d, has);
   if (k) {
-    const hs = hand.filter(f => mdOfEventDate(f.eventDate) === k);
-    if (hs.length) return hs[year % hs.length];
+    const hs = [
+      ...hand.filter(f => f.md === k).map(handAsDaily),
+      ...daily.filter(f => mdOfEventDate(f.eventDate) === k),
+    ];
+    if (hs.length) return hs[(year + 1) % hs.length];
     const au = pickAuto(k, year);
     if (au) {
       const it = autoText(au.a, au.m, au.d, 'it');
@@ -150,7 +169,7 @@ export function dailyFactForDate(m: number, d: number, year: number): DailyFact 
       };
     }
   }
-  return hand[0] ?? DAILY_FACTS[0];
+  return daily[0] ?? DAILY_FACTS[0];
 }
 
 /** Data leggibile per un eventDate AAAA-MM-GG (anche con anno negativo). */
