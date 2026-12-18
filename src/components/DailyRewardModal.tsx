@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { formatEventDate } from '../data/todayInHistory';
 import type { SupportedLocale } from '../i18n/locales';
 import type { DailyRewardResult } from '../services/dailyRewards';
 
@@ -86,7 +87,7 @@ export default function DailyRewardModal({ reward, locale, onClose }: { reward: 
               <Text style={styles.sectionTitle}>{t.fact}</Text>
               <View style={styles.factCard}>
                 <View style={styles.factCopy}>
-                  <Text style={styles.factDate}>{reward.fact.eventDate}</Text>
+                  <Text style={styles.factDate}>{formatEventDate(reward.fact.eventDate, locale)}</Text>
                   <Text style={styles.factTitle}>{factTitle}</Text>
                   <Text style={styles.factDescription}>{factDescription}</Text>
                   <Pressable onPress={() => void Linking.openURL(reward.fact.sourceUrl)} accessibilityRole="link">

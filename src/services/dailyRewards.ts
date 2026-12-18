@@ -2,7 +2,8 @@ import { doc, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from './firebase';
 import { calculateLevel } from './quizResults';
 import { syncLeaderboardEntry } from './userProfile';
-import { DAILY_FACTS, type DailyFact } from '../data/dailyFacts';
+import { type DailyFact } from '../data/dailyFacts';
+import { dailyFactForDate } from '../data/todayInHistory';
 
 export type DailyHintKind = 'fiftyFifty' | 'revealAnswer';
 export type DailyRewardResult = {
@@ -35,8 +36,7 @@ function previousDateKey(dateKey: string): string {
 
 function factForDate(dateKey: string): DailyFact {
   const [year, month, day] = dateKey.split('-').map(Number);
-  const dayOfYear = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000);
-  return DAILY_FACTS[dayOfYear % DAILY_FACTS.length];
+  return dailyFactForDate(month, day, year);
 }
 
 /**
