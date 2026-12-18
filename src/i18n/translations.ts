@@ -1,7 +1,7 @@
 import type { SupportedLocale } from './locales';
 
 const english = {
-  kicker: 'LITERATURE QUIZ & GAMING',
+  kicker: 'HISTORY QUIZ & GAMING',
   overline: 'THE GAME STARTS NOW',
   headline: 'HOW WELL DO YOU\nKNOW THE WORLD?',
   subhead: 'Prove your knowledge. Climb the ranks. Own the game.',
@@ -100,7 +100,7 @@ const english = {
 type Translation = { [Key in keyof typeof english]: string };
 
 const italian: Translation = {
-  kicker: 'LETTERATURA • QUIZ & GAMING',
+  kicker: 'STORIA • QUIZ & GAMING',
   overline: 'LA PARTITA INIZIA ORA',
   headline: 'QUANTO NE SAI\nDEL MONDO?',
   subhead: 'Dimostra quanto ne sai. Scala la classifica. Domina il gioco.',
@@ -197,7 +197,7 @@ const italian: Translation = {
 };
 
 const spanish: Translation = {
-  kicker: 'LITERATURA • QUIZ Y JUEGOS', overline: 'EL JUEGO EMPIEZA AHORA',
+  kicker: 'HISTORIA • QUIZ Y JUEGOS', overline: 'EL JUEGO EMPIEZA AHORA',
   headline: '¿CUÁNTO SABES\nDEL MUNDO?', subhead: 'Demuestra tus conocimientos. Sube en la clasificación. Domina el juego.',
   rookie: 'NOVATO', totalXp: 'XP TOTALES', globalRank: 'CLASIFICACIÓN GLOBAL',
   chooseChallenge: 'ELIGE TU DESAFÍO', gameModes: '4 MODOS DE JUEGO',
@@ -246,7 +246,7 @@ const spanish: Translation = {
 };
 
 const french: Translation = {
-  kicker: 'LITTÉRATURE • QUIZ & JEUX', overline: 'LE JEU COMMENCE MAINTENANT',
+  kicker: 'HISTOIRE • QUIZ & JEUX', overline: 'LE JEU COMMENCE MAINTENANT',
   headline: 'CONNAISSEZ-VOUS\nBIEN LE MONDE ?', subhead: 'Prouvez vos connaissances. Grimpez au classement. Dominez le jeu.',
   rookie: 'DÉBUTANT', totalXp: 'XP TOTAUX', globalRank: 'CLASSEMENT MONDIAL',
   chooseChallenge: 'CHOISISSEZ VOTRE DÉFI', gameModes: '4 MODES DE JEU',
@@ -295,7 +295,7 @@ const french: Translation = {
 };
 
 const german: Translation = {
-  kicker: 'LITERATUR • QUIZ & GAMING', overline: 'DAS SPIEL BEGINNT JETZT',
+  kicker: 'GESCHICHTE • QUIZ & GAMING', overline: 'DAS SPIEL BEGINNT JETZT',
   headline: 'WIE GUT KENNST DU\nDIE WELT?', subhead: 'Zeig dein Wissen. Steig in der Rangliste auf. Beherrsche das Spiel.',
   rookie: 'NEULING', totalXp: 'GESAMTE XP', globalRank: 'WELTRANGLISTE',
   chooseChallenge: 'WÄHLE DEINE HERAUSFORDERUNG', gameModes: '4 SPIELMODI',

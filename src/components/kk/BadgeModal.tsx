@@ -53,19 +53,19 @@ export default function BadgeModal({ badgeId, level, locale, nickname, isNew, on
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(1,10,24,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(17,8,11,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
-          <KCard style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(255,210,31,0.55)' }}>
-            {isNew ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: '#7BE86D', textTransform: 'uppercase' }}>{t.unlockedTitle}</KText> : null}
+          <KCard style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(187,152,76,0.55)' }}>
+            {isNew ? <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: '#A1BD98', textTransform: 'uppercase' }}>{t.unlockedTitle}</KText> : null}
             <Image source={badgeImage(badge, level)} resizeMode="contain" accessibilityLabel={tierLabel ? `${text.name}, ${tierLabel}` : text.name} style={{ width: s(170), height: s(170), marginTop: s(6) }} />
             <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(40), lineHeight: s(44), color: kk.white, textTransform: 'uppercase' }}>{text.name}</KText>
             {tier && tierLabel ? <KText style={{ marginTop: s(2), fontFamily: fonts.heavy, fontSize: s(18), letterSpacing: 2, color: TIER_COLORS[tier], textTransform: 'uppercase' }}>{tierLabel}</KText> : null}
-            <KText style={{ marginTop: s(6), marginBottom: s(18), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(17), lineHeight: s(22), color: '#C9D9EE' }}>{badgeDescription(locale, badgeId, level)}</KText>
+            <KText style={{ marginTop: s(6), marginBottom: s(18), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(17), lineHeight: s(22), color: '#E8E0CF' }}>{badgeDescription(locale, badgeId, level)}</KText>
             <View style={{ alignSelf: 'stretch', opacity: busy ? 0.6 : 1 }}>
               <YellowButton label={t.share} onPress={() => { void share(); }} />
             </View>
             <Pressable onPress={onClose} accessibilityRole="button" style={{ marginTop: s(10), paddingVertical: s(10), paddingHorizontal: s(18) }}>
-              <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(20), color: '#C9D9EE' }}>{t.close}</KText>
+              <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(20), color: '#E8E0CF' }}>{t.close}</KText>
             </Pressable>
           </KCard>
         </Pressable>

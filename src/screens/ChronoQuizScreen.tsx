@@ -33,7 +33,7 @@ export type ChronoKind = BookKind;
 type Props = { kind: ChronoKind; locale: SupportedLocale; onBack: () => void };
 
 const LEVEL_TIER: Record<ChronoLevel, 0 | 1 | 2> = { veryEasy: 0, easy: 0, medium: 1, hard: 2 };
-const TIER_COLORS = ['#1F7A2E', '#B87800', '#B3261E'] as const;
+const TIER_COLORS = ['#445D3C', '#7B632F', '#B3261E'] as const;
 
 /** Prepara i dati (gli stessi degli altri quiz sui libri); se non sono ancora scaricati li cerca, altrimenti avvisa. */
 export default function ChronoQuizScreen({ kind, locale, onBack }: Props) {
@@ -246,8 +246,8 @@ function ChronoGame({ kind, locale, onBack, data }: Props & { data: BookDataset 
                 const green = isLocked && (status !== 'failed');
                 return (
                   <Pressable key={card.id} onPress={() => tapCard(card.id)} accessibilityRole="button" style={{ marginHorizontal: s(15), marginTop: s(8) }}>
-                    <KCard cream style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: s(11), paddingHorizontal: s(12), borderWidth: 2, borderColor: green ? 'rgba(46,158,46,0.9)' : status === 'failed' ? 'rgba(198,40,40,0.7)' : slot >= 0 ? 'rgba(220,150,20,0.95)' : kk.creamBorder }}>
-                      <View style={{ width: s(38), height: s(38), borderRadius: s(19), alignItems: 'center', justifyContent: 'center', backgroundColor: green ? '#1F7A2E' : slot >= 0 ? kk.inkAccent : 'rgba(120,80,20,0.12)' }}>
+                    <KCard cream style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: s(11), paddingHorizontal: s(12), borderWidth: 2, borderColor: green ? 'rgba(91,124,80,0.9)' : status === 'failed' ? 'rgba(198,40,40,0.7)' : slot >= 0 ? 'rgba(160,129,61,0.95)' : kk.creamBorder }}>
+                      <View style={{ width: s(38), height: s(38), borderRadius: s(19), alignItems: 'center', justifyContent: 'center', backgroundColor: green ? '#445D3C' : slot >= 0 ? kk.inkAccent : 'rgba(113,78,28,0.12)' }}>
                         <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(24), color: slot >= 0 ? '#FFFFFF' : kk.inkSoft }}>{slot >= 0 ? String(slot + 1) : ''}</KText>
                       </View>
                       <View style={{ flex: 1, marginLeft: s(12) }}>
@@ -255,8 +255,8 @@ function ChronoGame({ kind, locale, onBack, data }: Props & { data: BookDataset 
                         {subtitleOf(item, data, locale) ? <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(14), color: kk.inkSoft }}>{subtitleOf(item, data, locale)}</KText> : null}
                       </View>
                       {yearShown(card.id) ? (
-                        <View style={{ marginLeft: s(8), paddingHorizontal: s(10), paddingVertical: s(5), borderRadius: s(14), backgroundColor: 'rgba(23,38,74,0.9)' }}>
-                          <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: '#FFF3C4' }}>{formatChronoYear(card.year, locale)}</KText>
+                        <View style={{ marginLeft: s(8), paddingHorizontal: s(10), paddingVertical: s(5), borderRadius: s(14), backgroundColor: 'rgba(61,36,44,0.9)' }}>
+                          <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), color: '#EEE6D5' }}>{formatChronoYear(card.year, locale)}</KText>
                         </View>
                       ) : null}
                     </KCard>

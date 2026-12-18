@@ -15,7 +15,7 @@ export default function TodayModal({ visible, locale, onClose }: { visible: bool
   const fact = pickFactOfTheDay();
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(1,10,24,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(17,8,11,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
           <KCard cream style={{ padding: s(20), alignItems: 'center' }}>
             <KText style={{ fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: kk.inkAccent, textTransform: 'uppercase' }}>{t.todayLabel}</KText>

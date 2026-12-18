@@ -30,7 +30,7 @@ export function PlayButton({ label, onPress, width, height = 54, fontSize = 27, 
   const s = useS();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [{ width: s(width), height: s(height), opacity: pressed ? 0.85 : 1 }, styles.shadowYellow, style]}>
-      <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ flex: 1, borderRadius: s(height / 2), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,240,150,0.7)' }}>
+      <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ flex: 1, borderRadius: s(height / 2), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(225,211,180,0.7)' }}>
         <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(fontSize), color: kk.navyText, letterSpacing: 0.3 }}>{label}</KText>
         <View style={{ width: s(12) }} />
         <Chevron size={s(13)} color={kk.navyText} thickness={s(3.2)} />
@@ -48,8 +48,8 @@ export function Star({ size }: { size: number }) {
 export function DoneButton({ label, width, height = 54, fontSize = 24, style }: { label: string; width: number; height?: number; fontSize?: number; style?: StyleProp<ViewStyle> }) {
   const s = useS();
   return (
-    <View style={[{ width: s(width), height: s(height), borderRadius: s(height / 2), backgroundColor: 'rgba(70,215,57,0.18)', borderWidth: 1.5, borderColor: 'rgba(110,230,100,0.8)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, style]}>
-      <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(fontSize), color: '#7BE86D', letterSpacing: 0.3 }}>✓  {label}</KText>
+    <View style={[{ width: s(width), height: s(height), borderRadius: s(height / 2), backgroundColor: 'rgba(123,162,110,0.18)', borderWidth: 1.5, borderColor: 'rgba(155,185,145,0.8)', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, style]}>
+      <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(fontSize), color: '#A1BD98', letterSpacing: 0.3 }}>✓  {label}</KText>
     </View>
   );
 }

@@ -27,7 +27,7 @@ export function ChangePasswordCard({ locale }: { locale: SupportedLocale }) {
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const disabled = busy || !current || !next || !confirm;
-  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#FFF4D2', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
+  const input = { height: s(46), borderRadius: s(14), borderWidth: 1, borderColor: kk.creamBorder, backgroundColor: '#F2ECDF', paddingHorizontal: s(14), color: kk.ink, fontFamily: fonts.semi, fontSize: s(16) } as const;
 
   const submit = async () => {
     setMessage(''); setIsError(false);
@@ -56,15 +56,15 @@ export function ChangePasswordCard({ locale }: { locale: SupportedLocale }) {
       </Pressable>
       {open ? (
         <View style={{ marginTop: s(10), gap: s(9) }}>
-          <PasswordInput value={current} onChangeText={setCurrent} placeholder={t.current} placeholderTextColor="#8A7B55" style={input} />
-          <PasswordInput value={next} onChangeText={setNext} placeholder={t.next} placeholderTextColor="#8A7B55" style={input} />
-          <PasswordInput value={confirm} onChangeText={setConfirm} placeholder={t.confirm} placeholderTextColor="#8A7B55" style={input} />
+          <PasswordInput value={current} onChangeText={setCurrent} placeholder={t.current} placeholderTextColor="#867959" style={input} />
+          <PasswordInput value={next} onChangeText={setNext} placeholder={t.next} placeholderTextColor="#867959" style={input} />
+          <PasswordInput value={confirm} onChangeText={setConfirm} placeholder={t.confirm} placeholderTextColor="#867959" style={input} />
           <Pressable disabled={disabled} onPress={() => void submit()} accessibilityRole="button" style={{ height: s(44), borderRadius: s(22), backgroundColor: kk.yellow, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.5 : 1 }}>
             <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(20), color: kk.navyText }}>{busy ? '…' : t.save}</KText>
           </Pressable>
         </View>
       ) : null}
-      {message ? <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(14), color: isError ? '#B3261E' : '#1F5C2A' }}>{message}</KText> : null}
+      {message ? <KText style={{ marginTop: s(8), fontFamily: fonts.bold, fontSize: s(14), color: isError ? '#B3261E' : '#374B30' }}>{message}</KText> : null}
     </KCard>
   );
 }

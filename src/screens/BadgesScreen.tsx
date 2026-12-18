@@ -35,7 +35,7 @@ export default function BadgesScreen({ locale, uid, nickname, onBack, onTabPress
         <View style={{ width: s(40) }} />
       </View>
 
-      <KText style={{ marginHorizontal: s(18), marginTop: s(6), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#B8CDE8' }}>{t.subtitle}</KText>
+      <KText style={{ marginHorizontal: s(18), marginTop: s(6), fontFamily: fonts.semi, fontSize: s(14), lineHeight: s(19), color: '#DCC4CC' }}>{t.subtitle}</KText>
 
       {failed ? <KText style={{ margin: s(20), textAlign: 'center', fontFamily: fonts.bold, color: '#FF6A5F' }}>{t.error}</KText> : null}
       {!unlocked && !failed ? <ActivityIndicator style={{ marginTop: s(30) }} color={kk.yellow} /> : null}
@@ -56,10 +56,10 @@ export default function BadgesScreen({ locale, uid, nickname, onBack, onTabPress
                   <Pressable disabled={!isUnlocked} onPress={() => setSelected(badge.id)} accessibilityRole="button" accessibilityLabel={isUnlocked ? (tierLabel ? `${text.name}, ${tierLabel}` : text.name) : `${t.locked}: ${badgeDescription(locale, badge.id, 1)}`}>
                     <KCard style={{ padding: s(12), alignItems: 'center', minHeight: s(210) }}>
                       <Image source={isUnlocked ? badgeImage(badge, shownLevel) : BADGE_LOCKED_IMAGE} resizeMode="contain" style={{ width: s(96), height: s(96) }} />
-                      <KText style={{ marginTop: s(6), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(22), lineHeight: s(24), color: isUnlocked ? kk.white : '#7F9CC4', textTransform: 'uppercase' }}>{isUnlocked ? text.name : '???'}</KText>
-                      <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: '#B8CDE8' }}>{badgeDescription(locale, badge.id, shownLevel)}</KText>
+                      <KText style={{ marginTop: s(6), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(22), lineHeight: s(24), color: isUnlocked ? kk.white : '#B3909C', textTransform: 'uppercase' }}>{isUnlocked ? text.name : '???'}</KText>
+                      <KText style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.semi, fontSize: s(13), lineHeight: s(17), color: '#DCC4CC' }}>{badgeDescription(locale, badge.id, shownLevel)}</KText>
                       {/* Scritta in basso: livello (solo badge a livelli) oppure "da sbloccare"; i badge singoli sbloccati non hanno scritta. */}
-                      <KText style={{ marginTop: 'auto', paddingTop: s(6), minHeight: s(24), fontFamily: fonts.heavy, fontSize: s(12), letterSpacing: 1, color: tier ? TIER_COLORS[tier] : '#7F9CC4', textTransform: 'uppercase' }}>{isUnlocked ? (tierLabel ?? '') : t.locked}</KText>
+                      <KText style={{ marginTop: 'auto', paddingTop: s(6), minHeight: s(24), fontFamily: fonts.heavy, fontSize: s(12), letterSpacing: 1, color: tier ? TIER_COLORS[tier] : '#B3909C', textTransform: 'uppercase' }}>{isUnlocked ? (tierLabel ?? '') : t.locked}</KText>
                     </KCard>
                   </Pressable>
                 </View>

@@ -19,8 +19,8 @@ export function KCard({ children, style, cream = false }: { children: React.Reac
   const s = useS();
   return (
     <LinearGradient
-      colors={cream ? [kk.creamA, kk.creamB] : ['#0B315C', '#07244B']}
-      style={[{ borderRadius: s(20), borderWidth: 1, borderColor: cream ? kk.creamBorder : kk.creamBorder, overflow: 'hidden' }, cream ? { shadowColor: '#6B4A10', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 } : null, style]}
+      colors={cream ? [kk.creamA, kk.creamB] : ['#481F2D', '#391924']}
+      style={[{ borderRadius: s(20), borderWidth: 1, borderColor: cream ? kk.creamBorder : kk.creamBorder, overflow: 'hidden' }, cream ? { shadowColor: '#644817', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 } : null, style]}
     >
       {children}
     </LinearGradient>
@@ -57,7 +57,7 @@ export function QuizFrame({ kind, onBack, points, index, total, question, hideBo
             <ScreenHeaderBack onPress={onBack} label="Back" />
             <KText style={{ flex: 1, textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(29), color: kk.ink }}>{MODE_TITLE[kind]}</KText>
             <View style={{ minWidth: s(40), alignItems: 'flex-end' }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', height: s(32), paddingLeft: s(8), paddingRight: s(11), borderRadius: s(16), backgroundColor: 'rgba(255,237,184,0.95)', borderWidth: 1, borderColor: kk.creamBorder }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', height: s(32), paddingLeft: s(8), paddingRight: s(11), borderRadius: s(16), backgroundColor: 'rgba(234,225,205,0.95)', borderWidth: 1, borderColor: kk.creamBorder }}>
                 <Star size={s(19)} />
                 <KText style={{ marginLeft: s(4), fontFamily: fonts.heavy, fontSize: s(16), color: kk.inkAccent }}>{points}</KText>
               </View>
@@ -87,13 +87,13 @@ export function QuizFrame({ kind, onBack, points, index, total, question, hideBo
 
 /** Small header line above the clue panel: counter on the left, available points on the right. */
 /** Difficulty colours: green easy, yellow medium, red hard. */
-const TIER_COLORS = ['#1F7A2E', '#B87800', '#B3261E'] as const;
+const TIER_COLORS = ['#445D3C', '#7B632F', '#B3261E'] as const;
 
 export function DifficultyBadge({ tier, label }: { tier: 0 | 1 | 2; label: string }) {
   const s = useS();
   const color = TIER_COLORS[tier];
   return (
-    <View accessibilityLabel={label} style={{ marginLeft: s(8), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(8), paddingVertical: s(2), borderRadius: s(10), borderWidth: 1.5, borderColor: color, backgroundColor: 'rgba(255,237,184,0.9)' }}>
+    <View accessibilityLabel={label} style={{ marginLeft: s(8), flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(8), paddingVertical: s(2), borderRadius: s(10), borderWidth: 1.5, borderColor: color, backgroundColor: 'rgba(234,225,205,0.9)' }}>
       <View style={{ width: s(7), height: s(7), borderRadius: s(4), backgroundColor: color, marginRight: s(5) }} />
       <KText numberOfLines={1} style={{ fontFamily: fonts.heavy, fontSize: s(11), letterSpacing: 0.8, color }}>{label}</KText>
     </View>
@@ -146,11 +146,11 @@ export function CluePanel({ clues }: { clues: ClueItem[] }) {
       {clues.map((clue, i) => {
         const stacked = clue.revealed && clue.value.length > LONG_CLUE_CHARS;
         const iconBubble = (
-          <View style={{ width: s(28), height: s(28), borderRadius: s(14), backgroundColor: '#FFF4D2', borderWidth: 1, borderColor: clue.revealed ? 'rgba(200,130,0,0.75)' : 'rgba(120,80,20,0.35)', alignItems: 'center', justifyContent: 'center', opacity: clue.revealed ? 1 : 0.6 }}>
+          <View style={{ width: s(28), height: s(28), borderRadius: s(14), backgroundColor: '#F2ECDF', borderWidth: 1, borderColor: clue.revealed ? 'rgba(133,107,51,0.75)' : 'rgba(113,78,28,0.35)', alignItems: 'center', justifyContent: 'center', opacity: clue.revealed ? 1 : 0.6 }}>
             <KText style={{ fontSize: s(14) }}>{clue.revealed ? clue.icon : '🔒'}</KText>
           </View>
         );
-        const rowStyle = { minHeight: s(38), paddingVertical: s(5), borderBottomWidth: i === clues.length - 1 ? 0 : 1, borderBottomColor: 'rgba(120,80,20,0.25)' } as const;
+        const rowStyle = { minHeight: s(38), paddingVertical: s(5), borderBottomWidth: i === clues.length - 1 ? 0 : 1, borderBottomColor: 'rgba(113,78,28,0.25)' } as const;
         const onLayout = (event: { nativeEvent: { layout: { y: number; height: number } } }) => { rowLayout.current[i] = { y: event.nativeEvent.layout.y, h: event.nativeEvent.layout.height }; };
         if (stacked) {
           return (
@@ -167,7 +167,7 @@ export function CluePanel({ clues }: { clues: ClueItem[] }) {
           <View key={clue.key} onLayout={onLayout} style={[rowStyle, { flexDirection: 'row', alignItems: 'center' }]}>
             {iconBubble}
             <KText numberOfLines={2} style={{ width: s(108), marginLeft: s(11), fontFamily: fonts.bold, fontSize: s(12), letterSpacing: 0.4, color: kk.inkSoft, textTransform: 'uppercase' }}>{clue.label}</KText>
-            <KText numberOfLines={2} style={{ flex: 1, textAlign: 'right', fontFamily: clue.revealed ? fonts.bold : fonts.semi, fontSize: s(17), letterSpacing: clue.revealed ? 0 : 3, color: clue.revealed ? kk.ink : '#9A8650' }}>{clue.revealed ? clue.value : '● ● ● ●'}</KText>
+            <KText numberOfLines={2} style={{ flex: 1, textAlign: 'right', fontFamily: clue.revealed ? fonts.bold : fonts.semi, fontSize: s(17), letterSpacing: clue.revealed ? 0 : 3, color: clue.revealed ? kk.ink : '#948356' }}>{clue.revealed ? clue.value : '● ● ● ●'}</KText>
           </View>
         );
       })}
@@ -180,7 +180,7 @@ export function CluePanel({ clues }: { clues: ClueItem[] }) {
 export function GhostButton({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
   const s = useS();
   return (
-    <Pressable disabled={disabled} onPress={onPress} accessibilityRole="button" style={({ pressed }) => ({ marginHorizontal: s(15), marginTop: s(10), height: s(40), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(168,90,0,0.85)', alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : pressed ? 0.8 : 1 })}>
+    <Pressable disabled={disabled} onPress={onPress} accessibilityRole="button" style={({ pressed }) => ({ marginHorizontal: s(15), marginTop: s(10), height: s(40), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(112,90,43,0.85)', alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : pressed ? 0.8 : 1 })}>
       <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(19), color: kk.inkAccent }}>{label}</KText>
     </Pressable>
   );
@@ -203,9 +203,9 @@ export function AnswerGrid({ answers, selectedId, correctId, onSelect }: { answe
         const isCorrect = answered && answer.id === correctId;
         const isWrong = answered && answer.id === selectedId && answer.id !== correctId;
         const dim = answered && !isCorrect && !isWrong;
-        const border = isCorrect ? '#2E9E2E' : isWrong ? '#C62828' : kk.creamBorder;
-        const bg = isCorrect ? 'rgba(90,190,60,0.38)' : isWrong ? 'rgba(255,90,80,0.30)' : 'rgba(255,237,184,0.95)';
-        const badgeBg = isCorrect ? '#2E9E2E' : isWrong ? '#C62828' : '#13294B';
+        const border = isCorrect ? '#5B7C50' : isWrong ? '#C62828' : kk.creamBorder;
+        const bg = isCorrect ? 'rgba(111,152,98,0.38)' : isWrong ? 'rgba(255,90,80,0.30)' : 'rgba(234,225,205,0.95)';
+        const badgeBg = isCorrect ? '#5B7C50' : isWrong ? '#C62828' : '#3D212A';
         return (
           <Pressable
             key={answer.id}
@@ -232,8 +232,8 @@ export function FeedbackCard({ correct, title, detail, buttonLabel, onContinue }
   // La carta compare una volta a ogni risposta: e' il punto giusto per il suono (quiz e Chrono la usano entrambi).
   useEffect(() => { playSound(correct ? 'correct' : 'wrong'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <KCard cream style={{ marginHorizontal: s(15), paddingVertical: s(12), paddingHorizontal: s(14), alignItems: 'center', borderColor: correct ? 'rgba(46,158,46,0.8)' : 'rgba(198,40,40,0.8)', elevation: 8, shadowColor: '#6B4A10', shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>
-      <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(32), color: correct ? '#1F7A2E' : '#B3261E' }}>{title}</KText>
+    <KCard cream style={{ marginHorizontal: s(15), paddingVertical: s(12), paddingHorizontal: s(14), alignItems: 'center', borderColor: correct ? 'rgba(91,124,80,0.8)' : 'rgba(198,40,40,0.8)', elevation: 8, shadowColor: '#644817', shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } }}>
+      <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(30), lineHeight: s(32), color: correct ? '#445D3C' : '#B3261E' }}>{title}</KText>
       <KText style={{ fontFamily: fonts.semi, fontSize: s(17), color: kk.inkSoft, marginTop: s(2), marginBottom: s(10), textAlign: 'center' }}>{detail}</KText>
       <YellowButton label={buttonLabel} onPress={onContinue} />
     </KCard>
@@ -244,7 +244,7 @@ export function YellowButton({ label, onPress }: { label: string; onPress: () =>
   const s = useS();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => ({ alignSelf: 'stretch', height: s(52), opacity: pressed ? 0.85 : 1 })}>
-      <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ flex: 1, borderRadius: s(26), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(255,240,150,0.7)' }}>
+      <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ flex: 1, borderRadius: s(26), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(225,211,180,0.7)' }}>
         <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(26), color: kk.navyText }}>{label}</KText>
         <View style={{ width: s(11) }} />
         <Chevron size={s(13)} color={kk.navyText} thickness={s(3.2)} />
@@ -284,7 +284,7 @@ function TournamentNote({ locale }: { locale: SupportedLocale }) {
   return (
     <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), paddingVertical: s(10), paddingHorizontal: s(14), borderColor: kk.creamBorder }}>
       {items.map((item) => (
-        <KText key={item.kind} style={{ marginTop: item === items[0] ? 0 : s(5), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(20), color: item.entered ? '#1F7A2E' : kk.inkSoft }}>
+        <KText key={item.kind} style={{ marginTop: item === items[0] ? 0 : s(5), fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(20), color: item.entered ? '#445D3C' : kk.inkSoft }}>
           <KText style={{ fontFamily: fonts.heavy, color: kk.ink }}>🏆 {item.kind === 'weekend' ? t.weekend : t.week}: </KText>
           {item.entered ? (item.kind === 'weekend' ? t.inWeekend(item.valid, item.max) : t.inWeek(item.valid, item.max)) : t.out(item.toBeat)}
         </KText>
@@ -309,8 +309,8 @@ export function QuizResult(p: ResultProps) {
         </View>
       </KCard>
       {p.bonus ? (
-        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), paddingVertical: s(10), paddingHorizontal: s(14), alignItems: 'center', borderColor: p.bonus.ok ? 'rgba(40,140,50,0.8)' : 'rgba(200,130,0,0.75)' }}>
-          <KText style={{ textAlign: 'center', fontFamily: fonts.bold, fontSize: s(16), lineHeight: s(21), color: p.bonus.ok ? '#1F7A2E' : kk.yellow }}>{p.bonus.text}</KText>
+        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), paddingVertical: s(10), paddingHorizontal: s(14), alignItems: 'center', borderColor: p.bonus.ok ? 'rgba(80,110,70,0.8)' : 'rgba(133,107,51,0.75)' }}>
+          <KText style={{ textAlign: 'center', fontFamily: fonts.bold, fontSize: s(16), lineHeight: s(21), color: p.bonus.ok ? '#445D3C' : kk.yellow }}>{p.bonus.text}</KText>
         </KCard>
       ) : null}
       {p.locale ? <TournamentNote locale={p.locale} /> : null}
@@ -320,7 +320,7 @@ export function QuizResult(p: ResultProps) {
           <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 1, color: kk.inkSoft }}>{p.pointsLabel}</KText>
         </KCard>
         <KCard cream style={{ flex: 1, marginLeft: s(5), paddingVertical: s(10), alignItems: 'center' }}>
-          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(34), color: '#1F7A2E' }}>+{p.xp}</KText>
+          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(34), color: '#445D3C' }}>+{p.xp}</KText>
           <KText style={{ fontFamily: fonts.heavy, fontSize: s(13), letterSpacing: 1, color: kk.inkSoft }}>XP</KText>
         </KCard>
       </View>
@@ -365,21 +365,21 @@ export function CareerTimeline({ rows, loanLabel, focusIndex = 0 }: { rows: Care
       {rows.map((row, i) => (
         <View key={row.key} onLayout={(event) => { rowLayout.current[i] = { y: event.nativeEvent.layout.y, h: event.nativeEvent.layout.height }; }} style={{ flexDirection: 'row', alignItems: 'center', minHeight: s(31) }}>
           <View style={{ width: s(38), alignItems: 'center', alignSelf: 'stretch', justifyContent: 'center' }}>
-            {i > 0 ? <View style={{ position: 'absolute', top: 0, height: '50%', width: 2, backgroundColor: 'rgba(120,170,230,0.35)' }} /> : null}
-            {i < rows.length - 1 ? <View style={{ position: 'absolute', bottom: 0, height: '50%', width: 2, backgroundColor: 'rgba(120,170,230,0.35)' }} /> : null}
-            <View style={{ width: s(26), height: s(26), borderRadius: s(13), backgroundColor: row.revealed ? '#134C8E' : '#0A2A52', borderWidth: 2, borderColor: row.revealed ? '#7FB6F5' : '#3D6492', alignItems: 'center', justifyContent: 'center' }}>
-              <KText style={{ fontFamily: fonts.heavy, fontSize: s(row.revealed ? 13 : 16), color: row.revealed ? kk.white : '#5F7FA6' }}>{row.revealed ? row.flag : '?'}</KText>
+            {i > 0 ? <View style={{ position: 'absolute', top: 0, height: '50%', width: 2, backgroundColor: 'rgba(203,147,166,0.35)' }} /> : null}
+            {i < rows.length - 1 ? <View style={{ position: 'absolute', bottom: 0, height: '50%', width: 2, backgroundColor: 'rgba(203,147,166,0.35)' }} /> : null}
+            <View style={{ width: s(26), height: s(26), borderRadius: s(13), backgroundColor: row.revealed ? '#6F3246' : '#401C28', borderWidth: 2, borderColor: row.revealed ? '#D69EB1' : '#7D5260', alignItems: 'center', justifyContent: 'center' }}>
+              <KText style={{ fontFamily: fonts.heavy, fontSize: s(row.revealed ? 13 : 16), color: row.revealed ? kk.white : '#94717D' }}>{row.revealed ? row.flag : '?'}</KText>
             </View>
           </View>
           <View style={{ flex: 1, marginLeft: s(12), flexDirection: 'row', alignItems: 'center' }}>
-            <KText numberOfLines={1} style={{ flexShrink: 1, fontFamily: row.revealed ? fonts.bold : fonts.semi, fontSize: s(18), letterSpacing: row.revealed ? 0 : 2, color: row.revealed ? kk.white : '#5F7FA6' }}>{row.revealed ? row.name : '● ● ● ● ●'}</KText>
+            <KText numberOfLines={1} style={{ flexShrink: 1, fontFamily: row.revealed ? fonts.bold : fonts.semi, fontSize: s(18), letterSpacing: row.revealed ? 0 : 2, color: row.revealed ? kk.white : '#94717D' }}>{row.revealed ? row.name : '● ● ● ● ●'}</KText>
             {row.revealed && (row.loan || row.tag) ? (
               <View style={{ marginLeft: s(6), paddingHorizontal: s(6), paddingVertical: s(1), borderRadius: s(6), backgroundColor: kk.yellow }}>
                 <KText style={{ fontFamily: fonts.heavy, fontSize: s(11), letterSpacing: 0.8, color: kk.navyText, textTransform: 'uppercase' }}>{row.tag ?? loanLabel}</KText>
               </View>
             ) : null}
           </View>
-          {row.revealed ? <KText style={{ fontFamily: fonts.bold, fontSize: s(15), color: '#8FB0D6' }}>{row.years}</KText> : null}
+          {row.revealed ? <KText style={{ fontFamily: fonts.bold, fontSize: s(15), color: '#C4A1AD' }}>{row.years}</KText> : null}
         </View>
       ))}
       </ScrollView>

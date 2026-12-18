@@ -44,6 +44,6 @@ export default function TabBar({ locale, active, onPress, bottomInset = 0 }: { l
 }
 
 const styles = StyleSheet.create({
-  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: kk.tabBar, borderTopWidth: 1, borderTopColor: kk.tabBorder, borderTopLeftRadius: 14, borderTopRightRadius: 14, shadowColor: '#6B4A10', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: -2 }, elevation: 10 },
+  bar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', backgroundColor: kk.tabBar, borderTopWidth: 1, borderTopColor: kk.tabBorder, borderTopLeftRadius: 14, borderTopRightRadius: 14, shadowColor: '#644817', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: -2 }, elevation: 10 },
   item: { flex: 1, alignItems: 'center' },
 });

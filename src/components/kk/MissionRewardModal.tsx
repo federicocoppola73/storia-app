@@ -15,13 +15,13 @@ export default function MissionRewardModal({ reward, locale, onClose }: { reward
   const t = kkCopy[locale];
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(1,10,24,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(17,8,11,0.75)', alignItems: 'center', justifyContent: 'center', padding: s(22) }}>
         <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: s(420) }}>
-          <KCard cream style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(200,130,0,0.75)' }}>
-            <View style={{ width: s(76), height: s(76), borderRadius: s(38), backgroundColor: '#0F3A6B', borderWidth: 2, borderColor: 'rgba(200,130,0,0.75)', alignItems: 'center', justifyContent: 'center' }}>
+          <KCard cream style={{ padding: s(20), alignItems: 'center', borderColor: 'rgba(133,107,51,0.75)' }}>
+            <View style={{ width: s(76), height: s(76), borderRadius: s(38), backgroundColor: '#542635', borderWidth: 2, borderColor: 'rgba(133,107,51,0.75)', alignItems: 'center', justifyContent: 'center' }}>
               <Star size={s(44)} />
             </View>
-            <KText style={{ marginTop: s(12), fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: '#1F7A2E', textTransform: 'uppercase' }}>{t.missionDone}</KText>
+            <KText style={{ marginTop: s(12), fontFamily: fonts.heavy, fontSize: s(16), letterSpacing: 1, color: '#445D3C', textTransform: 'uppercase' }}>{t.missionDone}</KText>
             <KText numberOfLines={2} style={{ marginTop: s(4), textAlign: 'center', fontFamily: fonts.condHeavyItalic, fontSize: s(32), lineHeight: s(36), color: kk.ink }}>{pickText(reward.title, locale)}</KText>
             <KText style={{ marginTop: s(6), marginBottom: s(18), fontFamily: fonts.condHeavyItalic, fontSize: s(58), lineHeight: s(64), color: kk.inkAccent }}>+{reward.xp} XP</KText>
             <View style={{ alignSelf: 'stretch' }}><YellowButton label={t.close} onPress={onClose} /></View>
