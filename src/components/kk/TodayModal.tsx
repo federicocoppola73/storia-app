@@ -4,7 +4,7 @@ import { kk, fonts, useS } from '../../theme/kk';
 import { kkCopy } from '../../i18n/kkCopy';
 import type { SupportedLocale } from '../../i18n/locales';
 import { pickText } from '../../data/challenges';
-import { pickFactOfTheDay } from '../../data/todayInWorld';
+import { pickFactOfTheDay } from '../../data/todayInHistory';
 import { KCard, YellowButton } from './quiz';
 import { KText } from './parts';
 
