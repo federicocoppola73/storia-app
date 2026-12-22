@@ -35,7 +35,7 @@ export default function TabBar({ locale, active, onPress, bottomInset = 0 }: { l
                 </View>
               ) : null}
             </View>
-            <Text allowFontScaling={false} numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(14), marginTop: s(1), color: on ? kk.inkAccent : kk.tabLabelOff }}>{labels[key]}</Text>
+            <Text allowFontScaling={false} numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(14), marginTop: s(1), color: on ? '#6B4F1F' : kk.tabLabelOff }}>{labels[key]}</Text>
           </Pressable>
         );
       })}

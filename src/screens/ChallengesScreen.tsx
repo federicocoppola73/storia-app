@@ -125,7 +125,7 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
         <View style={{ marginHorizontal: s(6), marginTop: s(15), height: s(90), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.8)', overflow: 'hidden' }}>
           <View style={{ flex: 1 }}>
             <Art source={img.bannerTournament} resizeMode="stretch" />
-            <View style={{ position: 'absolute', left: s(134), right: s(10), top: s(10), alignItems: 'center' }}>
+            <View style={{ position: 'absolute', left: s(112), right: s(88), top: s(10), alignItems: 'center' }}>
               <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(28), color: kk.white, textShadowColor: 'rgba(0,0,0,0.5)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{t.tournament}</KText>
               <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ marginTop: s(6), height: s(28), paddingHorizontal: s(22), borderRadius: s(14), alignItems: 'center', justifyContent: 'center' }}>
                 <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(19), color: kk.navyText }}>{t.tournamentCta}</KText>
@@ -144,7 +144,7 @@ function MissionRow({ mission, locale, s, onPress }: { mission: Mission; locale:
   const barColors: [string, string] = mission.accent === 'green' ? ['#92B387', '#69915C'] : [kk.yellowTop, kk.yellowBottom];
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={pickText(mission.title, locale)} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
-    <LinearGradient colors={[kk.wineA, kk.wineB]} style={{ height: s(77), borderRadius: s(20), borderWidth: 1, borderColor: kk.tileBorder, flexDirection: 'row', overflow: 'hidden' }}>
+    <LinearGradient colors={['#5B2B3B', '#5B2B3B']} style={{ height: s(77), borderRadius: s(20), borderWidth: 1, borderColor: kk.tileBorder, flexDirection: 'row', overflow: 'hidden' }}>
       <View style={{ width: s(93), justifyContent: 'center', paddingLeft: s(13) }}>
         <Image source={missionIcons[mission.icon] ?? img.missionTrophy} resizeMode="cover" style={{ width: s(63), height: s(63), borderRadius: s(16) }} />
       </View>
@@ -158,7 +158,7 @@ function MissionRow({ mission, locale, s, onPress }: { mission: Mission; locale:
           <KText style={{ fontFamily: fonts.bold, fontSize: s(19), color: kk.onTile, marginLeft: s(11) }}>{mission.current} / {mission.target}</KText>
         </View>
       </View>
-      <View style={{ width: s(91), alignItems: 'center', justifyContent: 'center', flexDirection: 'row', backgroundColor: 'rgba(36,14,22,0.28)', borderLeftWidth: 1, borderLeftColor: 'rgba(195,161,93,0.35)' }}>
+      <View style={{ width: s(91), alignItems: 'center', justifyContent: 'center', flexDirection: 'row', borderLeftWidth: 1, borderLeftColor: 'rgba(195,161,93,0.35)' }}>
         <Star size={s(18)} />
         <KText style={{ fontFamily: fonts.heavy, fontSize: s(15.5), color: '#F0D58F', marginLeft: s(3) }}>+{mission.rewardXp} XP</KText>
       </View>

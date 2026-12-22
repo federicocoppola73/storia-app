@@ -15,9 +15,9 @@ const MODE_ART = { author: img.modeAuthor, book: img.modeBook, character: img.mo
 const MODE_TITLE: Record<QuizKind, string> = { author: 'PERSON ID', book: 'WAR ID', character: 'EVENT ID', 'chrono-author': 'CHRONO PERSON', 'chrono-book': 'CHRONO WAR', 'chrono-character': 'CHRONO EVENT' };
 
 /** Card with the same look as the Home / Sfide cards. */
-export function KCard({ children, style, cream = false, tone }: { children: React.ReactNode; style?: object; cream?: boolean; tone?: 'wine' | 'sage' }) {
+export function KCard({ children, style, cream = false, tone }: { children: React.ReactNode; style?: object; cream?: boolean; tone?: 'wine' | 'sage' | 'gold' }) {
   const s = useS();
-  const colors: [string, string] = tone === 'wine' ? [kk.wineA, kk.wineB] : tone === 'sage' ? [kk.sageA, kk.sageB] : cream ? [kk.creamA, kk.creamB] : ['#481F2D', '#391924'];
+  const colors: [string, string] = tone === 'wine' ? [kk.wineA, kk.wineB] : tone === 'sage' ? [kk.sageA, kk.sageB] : tone === 'gold' ? [kk.yellowTop, kk.yellowBottom] : cream ? [kk.creamA, kk.creamB] : ['#481F2D', '#391924'];
   const light = cream || !!tone;
   return (
     <LinearGradient

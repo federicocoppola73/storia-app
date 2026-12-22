@@ -359,9 +359,9 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
       </Pressable>
 
       <Pressable onPress={onViewBadges} accessibilityRole="button">
-        <KCard tone="sage" style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.onTile }}>{badgesCopy(locale).open}</KText>
-          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: '#F6E3A8' }}>{badgesDone}/{TOTAL_BADGE_LEVELS}  ›</KText>
+        <KCard tone="gold" style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
+          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.navyText }}>{badgesCopy(locale).open}</KText>
+          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: kk.navyText }}>{badgesDone}/{TOTAL_BADGE_LEVELS}  ›</KText>
         </KCard>
       </Pressable>
 

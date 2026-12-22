@@ -14,7 +14,7 @@ export const kk = {
   /** Barra in basso color crema. */
   tabBar: '#EDE2C8',
   tabBorder: 'rgba(84,43,56,0.28)',
-  tabLabelOff: '#7A6E66',
+  tabLabelOff: '#5C524B',
   /** Box color crema (scritte scure al loro interno). */
   creamA: '#F8F2E4',
   creamB: '#EBDFC3',
