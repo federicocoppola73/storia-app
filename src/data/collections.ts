@@ -1,6 +1,6 @@
-/** Raccolte di figurine di Chronicle Hound: scrittori, personaggi leggendari e generi letterari.
+/** Raccolte di figurine di Chronicle Hound: menti geniali (mondo); usa e natura sono ancora quelli di LitMyst, da sostituire (donne nella storia, esploratori).
  *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
- *  mondo = scrittori, usa = personaggi, natura = generi. */
+ *  mondo = menti geniali, usa = personaggi, natura = generi. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export type AlbumId = 'mondo' | 'usa' | 'natura';
 export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
@@ -15,16 +15,16 @@ const make = (albumId: AlbumId, prefix: string, rows: [string, Rarity, number][]
   rows.map(([name, rarity, image], index) => ({ id: `${prefix}${String(index + 1).padStart(2, '0')}`, number: index + 1, name, rarity, image, albumId }));
 
 const mondo = make('mondo', 'm', [
-  ["Dante Alighieri", 'legendary', require('../../assets/cards/m01.jpg')],
-  ["William Shakespeare", 'legendary', require('../../assets/cards/m02.jpg')],
-  ["Miguel de Cervantes", 'rare', require('../../assets/cards/m03.jpg')],
-  ["Victor Hugo", 'rare', require('../../assets/cards/m04.jpg')],
-  ["Lev Tolstoj", 'rare', require('../../assets/cards/m05.jpg')],
-  ["Jane Austen", 'common', require('../../assets/cards/m06.jpg')],
-  ["Johann Wolfgang von Goethe", 'common', require('../../assets/cards/m07.jpg')],
-  ["Edgar Allan Poe", 'common', require('../../assets/cards/m08.jpg')],
-  ["Fëdor Dostoevskij", 'common', require('../../assets/cards/m09.jpg')],
-  ["Natsume Sōseki", 'common', require('../../assets/cards/m10.jpg')],
+  ["Leonardo da Vinci", 'legendary', require('../../assets/cards/m01.jpg')],
+  ["Albert Einstein", 'legendary', require('../../assets/cards/m02.jpg')],
+  ["Galileo Galilei", 'rare', require('../../assets/cards/m03.jpg')],
+  ["Isaac Newton", 'rare', require('../../assets/cards/m04.jpg')],
+  ["Marie Curie", 'rare', require('../../assets/cards/m05.jpg')],
+  ["Archimede", 'common', require('../../assets/cards/m06.jpg')],
+  ["Charles Darwin", 'common', require('../../assets/cards/m07.jpg')],
+  ["Nikola Tesla", 'common', require('../../assets/cards/m08.jpg')],
+  ["Louis Pasteur", 'common', require('../../assets/cards/m09.jpg')],
+  ["Niccolò Copernico", 'common', require('../../assets/cards/m10.jpg')],
 ]);
 
 const usa = make('usa', 'u', [
