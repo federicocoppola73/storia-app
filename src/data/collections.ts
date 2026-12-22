@@ -1,6 +1,6 @@
-/** Raccolte di figurine di Chronicle Hound: menti geniali (mondo); usa = donne nella storia; natura e' ancora quello di LitMyst, da sostituire (esploratori).
+/** Raccolte di figurine di Chronicle Hound: menti geniali (mondo); usa = donne nella storia; natura = esploratori e scoperte.
  *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
- *  mondo = menti geniali, usa = donne nella storia, natura = generi. */
+ *  mondo = menti geniali, usa = donne nella storia, natura = esploratori. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export type AlbumId = 'mondo' | 'usa' | 'natura';
 export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
@@ -41,16 +41,16 @@ const usa = make('usa', 'u', [
 ]);
 
 const natura = make('natura', 'n', [
-  ["Epica", 'legendary', require('../../assets/cards/n01.jpg')],
-  ["Fantasy", 'legendary', require('../../assets/cards/n02.jpg')],
-  ["Giallo", 'rare', require('../../assets/cards/n03.jpg')],
-  ["Fantascienza", 'rare', require('../../assets/cards/n04.jpg')],
-  ["Horror gotico", 'rare', require('../../assets/cards/n05.jpg')],
-  ["Poesia", 'common', require('../../assets/cards/n06.jpg')],
-  ["Romanzo storico", 'common', require('../../assets/cards/n07.jpg')],
-  ["Avventura", 'common', require('../../assets/cards/n08.jpg')],
-  ["Romanzo rosa", 'common', require('../../assets/cards/n09.jpg')],
-  ["Fiaba", 'common', require('../../assets/cards/n10.jpg')],
+  ["Marco Polo", 'legendary', require('../../assets/cards/n01.jpg')],
+  ["Cristoforo Colombo", 'legendary', require('../../assets/cards/n02.jpg')],
+  ["Ferdinando Magellano", 'rare', require('../../assets/cards/n03.jpg')],
+  ["James Cook", 'rare', require('../../assets/cards/n04.jpg')],
+  ["Neil Armstrong", 'rare', require('../../assets/cards/n05.jpg')],
+  ["Vasco da Gama", 'common', require('../../assets/cards/n06.jpg')],
+  ["Amerigo Vespucci", 'common', require('../../assets/cards/n07.jpg')],
+  ["Roald Amundsen", 'common', require('../../assets/cards/n08.jpg')],
+  ["Ernest Shackleton", 'common', require('../../assets/cards/n09.jpg')],
+  ["Edmund Hillary", 'common', require('../../assets/cards/n10.jpg')],
 ]);
 
 /** Gli album entrano nell'estrazione giornaliera solo se elencati qui. */
