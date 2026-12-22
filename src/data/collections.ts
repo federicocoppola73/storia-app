@@ -1,6 +1,6 @@
-/** Raccolte di figurine di Chronicle Hound: menti geniali (mondo); usa e natura sono ancora quelli di LitMyst, da sostituire (donne nella storia, esploratori).
+/** Raccolte di figurine di Chronicle Hound: menti geniali (mondo); usa = donne nella storia; natura e' ancora quello di LitMyst, da sostituire (esploratori).
  *  Gli id interni (mondo / usa / natura) restano quelli di prima perche' sono scritti anche in firestore.rules:
- *  mondo = menti geniali, usa = personaggi, natura = generi. */
+ *  mondo = menti geniali, usa = donne nella storia, natura = generi. */
 export type Rarity = 'common' | 'rare' | 'legendary';
 export type AlbumId = 'mondo' | 'usa' | 'natura';
 export type Card = { id: string; number: number; name: string; rarity: Rarity; image: number; albumId: AlbumId };
@@ -28,16 +28,16 @@ const mondo = make('mondo', 'm', [
 ]);
 
 const usa = make('usa', 'u', [
-  ["Ulisse", 'legendary', require('../../assets/cards/u01.jpg')],
-  ["Sherlock Holmes", 'legendary', require('../../assets/cards/u02.jpg')],
-  ["Amleto", 'rare', require('../../assets/cards/u03.jpg')],
-  ["Don Chisciotte", 'rare', require('../../assets/cards/u04.jpg')],
-  ["Dracula", 'rare', require('../../assets/cards/u05.jpg')],
-  ["Alice", 'common', require('../../assets/cards/u06.jpg')],
-  ["Pinocchio", 'common', require('../../assets/cards/u07.jpg')],
-  ["Capitano Achab", 'common', require('../../assets/cards/u08.jpg')],
-  ["Conte di Montecristo", 'common', require('../../assets/cards/u09.jpg')],
-  ["La creatura di Frankenstein", 'common', require('../../assets/cards/u10.jpg')],
+  ["Cleopatra", 'legendary', require('../../assets/cards/u01.jpg')],
+  ["Giovanna d’Arco", 'legendary', require('../../assets/cards/u02.jpg')],
+  ["Elisabetta I", 'rare', require('../../assets/cards/u03.jpg')],
+  ["Caterina la Grande", 'rare', require('../../assets/cards/u04.jpg')],
+  ["Rosa Parks", 'rare', require('../../assets/cards/u05.jpg')],
+  ["Maria Teresa d’Austria", 'common', require('../../assets/cards/u06.jpg')],
+  ["Frida Kahlo", 'common', require('../../assets/cards/u07.jpg')],
+  ["Florence Nightingale", 'common', require('../../assets/cards/u08.jpg')],
+  ["Amelia Earhart", 'common', require('../../assets/cards/u09.jpg')],
+  ["Maria Montessori", 'common', require('../../assets/cards/u10.jpg')],
 ]);
 
 const natura = make('natura', 'n', [
