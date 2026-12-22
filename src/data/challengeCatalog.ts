@@ -83,9 +83,9 @@ export const DAILY_TEMPLATES: DailyTemplate[] = [
 ];
 
 const DAILY_TITLES: Record<QuizMode, Localized> = {
-  author: { it: 'Indovina lo scrittore', en: 'Guess the author', es: 'Adivina al escritor', fr: 'Devine l’écrivain', de: 'Errate den Autor' },
-  book: { it: 'Riconosci i libri', en: 'Spot the books', es: 'Reconoce los libros', fr: 'Reconnais les livres', de: 'Erkenne die Bücher' },
-  character: { it: 'Indovina il personaggio', en: 'Guess the character', es: 'Adivina el personaje', fr: 'Devine le personnage', de: 'Errate die Figur' },
+  author: { it: 'Indovina il personaggio storico', en: 'Guess the historical figure', es: 'Adivina el personaje histórico', fr: 'Devine le personnage historique', de: 'Errate die historische Persönlichkeit' },
+  book: { it: 'Riconosci le battaglie', en: 'Spot the battles', es: 'Reconoce las batallas', fr: 'Reconnais les batailles', de: 'Erkenne die Schlachten' },
+  character: { it: 'Riconosci gli eventi', en: 'Spot the events', es: 'Reconoce los acontecimientos', fr: 'Reconnais les événements', de: 'Erkenne die Ereignisse' },
 };
 
 function hash(text: string): number {
@@ -156,16 +156,16 @@ const METRIC_INFO: Record<MissionMetric, { icon: MissionIcon; title: Localized; 
     text: (l, n) => ({ it: `${n} risposte corrette`, en: `${n} correct answers`, es: `${n} respuestas correctas`, fr: `${n} bonnes réponses`, de: `${n} richtige Antworten` })[l],
   },
   authorCorrect: {
-    icon: 'scout', title: { it: 'Giro degli autori', en: 'Author Tour', es: 'Gira de autores', fr: 'Tour des auteurs', de: 'Autorenreise' },
-    text: (l, n) => ({ it: `Riconosci ${n} scrittori`, en: `Spot ${n} authors`, es: `Reconoce ${n} escritores`, fr: `Reconnais ${n} écrivains`, de: `Erkenne ${n} Autoren` })[l],
+    icon: 'scout', title: { it: 'Giro dei personaggi', en: 'Figures Tour', es: 'Gira de personajes', fr: 'Tour des personnages', de: 'Persönlichkeiten-Tour' },
+    text: (l, n) => ({ it: `Riconosci ${n} personaggi storici`, en: `Spot ${n} historical figures`, es: `Reconoce ${n} personajes históricos`, fr: `Reconnais ${n} personnages historiques`, de: `Erkenne ${n} historische Persönlichkeiten` })[l],
   },
   bookCorrect: {
-    icon: 'trophy', title: { it: 'Divoratore di libri', en: 'Bookworm', es: 'Ratón de biblioteca', fr: 'Rat de bibliothèque', de: 'Bücherwurm' },
-    text: (l, n) => ({ it: `Riconosci ${n} libri`, en: `Spot ${n} books`, es: `Reconoce ${n} libros`, fr: `Reconnais ${n} livres`, de: `Erkenne ${n} Bücher` })[l],
+    icon: 'trophy', title: { it: 'Stratega', en: 'Strategist', es: 'Estratega', fr: 'Stratège', de: 'Stratege' },
+    text: (l, n) => ({ it: `Riconosci ${n} battaglie`, en: `Spot ${n} battles`, es: `Reconoce ${n} batallas`, fr: `Reconnais ${n} batailles`, de: `Erkenne ${n} Schlachten` })[l],
   },
   characterCorrect: {
-    icon: 'fire', title: { it: 'Amico dei personaggi', en: 'Character Buff', es: 'Amigo de los personajes', fr: 'Ami des personnages', de: 'Figurenkenner' },
-    text: (l, n) => ({ it: `Riconosci ${n} personaggi`, en: `Spot ${n} characters`, es: `Reconoce ${n} personajes`, fr: `Reconnais ${n} personnages`, de: `Erkenne ${n} Figuren` })[l],
+    icon: 'fire', title: { it: 'Testimone della storia', en: 'History Witness', es: 'Testigo de la historia', fr: 'Témoin de l’histoire', de: 'Zeitzeuge' },
+    text: (l, n) => ({ it: `Riconosci ${n} eventi`, en: `Spot ${n} events`, es: `Reconoce ${n} acontecimientos`, fr: `Reconnais ${n} événements`, de: `Erkenne ${n} Ereignisse` })[l],
   },
   goodRounds: {
     icon: 'trophy', title: { it: 'Round solidi', en: 'Solid Rounds', es: 'Rondas sólidas', fr: 'Manches solides', de: 'Starke Runden' },

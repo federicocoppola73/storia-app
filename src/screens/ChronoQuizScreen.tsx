@@ -1,5 +1,5 @@
 /**
- * Cronologia: 4 carte da mettere in ordine di anno (libri, autori o personaggi), 10 round per partita, 4 tentativi per round.
+ * Cronologia: 4 carte da mettere in ordine di anno (personaggi, battaglie o eventi), 10 round per partita, 4 tentativi per round.
  * Si toccano le carte dalla piu' antica alla piu' recente; dopo "Conferma" le carte al posto giusto restano bloccate.
  * La logica (scelta delle carte, controllo, punti) e' in utils/chronology.ts.
  * A fine partita il risultato si salva come gli altri quiz (modalita' chrono-author, chrono-book, chrono-character): XP, punti, statistiche e badge.
@@ -35,7 +35,7 @@ type Props = { kind: ChronoKind; locale: SupportedLocale; onBack: () => void };
 const LEVEL_TIER: Record<ChronoLevel, 0 | 1 | 2> = { veryEasy: 0, easy: 0, medium: 1, hard: 2 };
 const TIER_COLORS = ['#445D3C', '#7B632F', '#B3261E'] as const;
 
-/** Prepara i dati (gli stessi degli altri quiz sui libri); se non sono ancora scaricati li cerca, altrimenti avvisa. */
+/** Prepara i dati (gli stessi degli altri quiz); se non sono ancora scaricati li cerca, altrimenti avvisa. */
 export default function ChronoQuizScreen({ kind, locale, onBack }: Props) {
   const s = useS();
   const insets = useSafeAreaInsets();
@@ -76,12 +76,13 @@ export default function ChronoQuizScreen({ kind, locale, onBack }: Props) {
   );
 }
 
-/** Seconda riga della carta, per riconoscere l'opera: l'autore del libro, il libro del personaggio. */
+/** Seconda riga della carta, per riconoscerla: la professione del personaggio, il luogo della battaglia, il paese dell'evento. */
 function subtitleOf(item: BookItem | undefined, data: BookDataset, locale: SupportedLocale): string {
   if (!item) return '';
-  if (item.kind === 'book') return (item.aut ?? []).slice(0, 2).map((id) => nameOfRef(data.names, id, locale)).filter(Boolean).join(' / ');
-  if (item.kind === 'character') return (item.tit ?? []).slice(0, 1).map((id) => nameOfRef(data.names, id, locale)).filter(Boolean).join('');
-  return '';
+  const names = (ids: string[] | undefined, max: number) => (ids ?? []).slice(0, max).map((id) => nameOfRef(data.names, id, locale)).filter(Boolean).join(' / ');
+  if (item.kind === 'author') return names(item.pr, 1);
+  if (item.kind === 'book') return names(item.lu?.length ? item.lu : item.pa, 1);
+  return names(item.pa?.length ? item.pa : item.lu, 1);
 }
 
 const emptySlots = (): string[] => Array<string>(CHRONO_CARDS).fill('');

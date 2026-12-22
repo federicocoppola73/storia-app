@@ -1,31 +1,48 @@
 /**
- * Dati dei libri (repository storia-data): voci con chiavi corte, testi degli indizi, risposte sbagliate e giri di domande.
- * Le voci sono autori, libri e personaggi; i nomi stanno nell'ordine [en, it, es, fr, de] e un nome vuoto vale l'inglese.
+ * Dati storici (repository storia-data): voci con chiavi corte, testi degli indizi, risposte sbagliate e giri di domande.
+ * Le voci sono personaggi, battaglie/guerre ed eventi; i nomi stanno nell'ordine [en, it, es, fr, de] e un nome vuoto vale l'inglese.
+ * I tre tipi usano gli identificativi interni dell'app: 'author' = personaggio storico, 'book' = battaglia o guerra, 'character' = evento
+ * (sono le modalita' PERSON ID, WAR ID, EVENT ID; i nomi interni restano quelli della base LitMyst per non toccare regole e risultati).
+ * Il formato dei file e' descritto in storia-data/tools/pubblica_storia.py.
  */
 import type { SupportedLocale } from '../i18n/locales';
-import { BOOK_BC, BOOK_CLUE } from '../i18n/bookCopy';
+import { BOOK_BC, BOOK_CIRCA, BOOK_CLUE, BOOK_DECADE } from '../i18n/bookCopy';
 import { PEOPLE_MIX, TIER_POINTS } from './fameMix';
 import { rand } from './rng';
 import { pickUnseen } from '../services/seenItems';
 
 export type BookKind = 'author' | 'book' | 'character';
-/** Voce come pubblicata in storia-data: i = codice Wikidata, l = pagine Wikipedia, lv = livello (1 facile, 2 medio, 3 difficile). */
+/** Una data di Wikidata con la sua precisione: p = 11 giorno, 10 mese, 9 anno, 8 decennio, 7 secolo; c = 1 se "circa"; anni a.C. negativi. */
+export type HistDate = { y: number; p: number; m?: number; d?: number; c?: 1 };
+/**
+ * Voce come pubblicata in storia-data: i = codice Wikidata, l = pagine Wikipedia, lv = livello (1 facile, 2 medio, 3 difficile),
+ * t = tipo interno, n = nomi, cr = 1 se la data principale e' precisa almeno all'anno (puo' andare in Cronologia).
+ * Gli altri campi sono gli indizi (liste di codici, che si leggono in `names`, oppure date).
+ */
 export type RawBook = {
-  i: string; l: number; lv: 1 | 2 | 3; n: string[];
-  /** Autori: nazionalita', nascita (anno o AAAA-MM-GG), luogo di nascita, generi, opere famose, premi, corrente. */
-  naz?: string[]; nas?: number | string; luo?: string[]; ope?: string[]; pre?: string[]; cor?: string[];
-  /** Libri e personaggi: autore, anno, generi. Libri: personaggi, lingua, ambientazione, incipit. Personaggi: titolo, mestiere. */
-  aut?: string[]; a?: number; gen?: string[]; per?: string[]; lin?: string[]; amb?: string[]; inc?: Record<string, string>; tit?: string[]; mes?: string[];
+  i: string; l: number; lv: 1 | 2 | 3; t: string; n: string[]; cr: 0 | 1;
+  /** Personaggi: nascita, morte, luogo di nascita e di morte, professione, cittadinanza, titolo nobiliare, conflitti, causa di morte, opere. */
+  na?: HistDate; mo?: HistDate; ln?: string[]; lm?: string[]; pr?: string[]; ci?: string[]; ti?: string[]; co?: string[]; cm?: string[]; op?: string[];
+  /** Battaglie ed eventi: inizio (battaglie), data (eventi), fine, luogo, paese, partecipanti, vincitore, parte di, comandanti, causa, conseguenza. */
+  in?: HistDate; da?: HistDate; fi?: HistDate; lu?: string[]; pa?: string[]; pt?: string[]; vi?: string[]; pd?: string[]; cd?: string[]; ca?: string[]; cs?: string[];
+  /** Coordinate [latitudine, longitudine] e immagine (file di Wikimedia Commons). */
+  xy?: [number, number]; im?: string;
 };
 export type BookNames = Record<string, string[]>;
-export type BookItem = RawBook & { id: string; kind: BookKind; tier: 0 | 1 | 2; points: number; clueCount: number };
+export type BookItem = RawBook & {
+  id: string; kind: BookKind; tier: 0 | 1 | 2; points: number; clueCount: number;
+  /** Anno della data principale, solo se e' precisa almeno all'anno (per la Cronologia). */
+  year?: number;
+};
 export type BookDataset = { items: Record<BookKind, BookItem[]>; byId: Record<BookKind, Map<string, BookItem>>; names: BookNames };
 export type BookClue = { icon: string; label: string; value: string };
 
 export const ROUND_LENGTH = 10;
 export const OPTIONS = 6;
 const BASE_POINTS = 100;
-/** Al massimo tante voci dello stesso gruppo (nazionalita' dell'autore, autore del libro) in un giro. */
+/** Al massimo tanti indizi per domanda (ci sono moltiplicatori di punti per sei). */
+const MAX_CLUES = 6;
+/** Al massimo tante voci dello stesso gruppo (paese del personaggio, guerra della battaglia, paese dell'evento) in un giro. */
 const MAX_PER_GROUP: Record<BookKind, number> = { author: 3, book: 2, character: 2 };
 /** Indizi minimi perche' una voce possa uscire. */
 const MIN_CLUES: Record<BookKind, number> = { author: 4, book: 3, character: 3 };
@@ -47,42 +64,84 @@ export const nameOfRef = (names: BookNames, id: string, locale: SupportedLocale)
 let countingClues = false;
 
 const fmtYear = (year: number, locale: SupportedLocale): string => (year < 0 ? `${-year} ${BOOK_BC[locale]}` : String(year));
-const fmtBorn = (value: number | string, locale: SupportedLocale): string => {
-  if (typeof value === 'number') return fmtYear(value, locale);
-  if (countingClues) return value;
-  const [y, m, d] = value.split('-').map(Number);
-  try { return new Date(y, m - 1, d).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return value; }
-};
 
-/** Gli indizi dal piu' difficile al piu' facile; quelli senza dato nella voce non ci sono (l'ultimo e' il piu' facile). */
+/**
+ * Una data con la sua precisione: "15 marzo 44 a.C.", "marzo 1815", "1492", "anni 1450", con "circa" se e' approssimata.
+ * Le date piu' vaghe di un decennio (secoli, millenni) non si usano come indizio: restituisce '' (l'indizio salta).
+ */
+export function formatHistDate(date: HistDate | undefined, locale: SupportedLocale): string {
+  if (!date || date.p < 8) return '';
+  const circa = date.c ? `${BOOK_CIRCA[locale]} ` : '';
+  if (date.p === 8) {
+    const decade = Math.floor(Math.abs(date.y) / 10) * 10;
+    return circa + BOOK_DECADE[locale].replace('{d}', `${decade}${date.y < 0 ? ` ${BOOK_BC[locale]}` : ''}`);
+  }
+  if (date.p === 9 || countingClues || !date.m) return circa + fmtYear(date.y, locale);
+  try {
+    const day = date.p >= 11 && date.d ? date.d : undefined;
+    // Un anno qualsiasi (2000) per leggere il nome del mese nella lingua dell'app; l'anno si aggiunge a mano (vale anche per quelli a.C.).
+    const month = new Date(2000, date.m - 1, 1).toLocaleDateString(locale, { month: 'long' });
+    const year = fmtYear(date.y, locale);
+    const text = locale === 'en' ? (day ? `${month} ${day}, ${year}` : `${month} ${year}`)
+      : locale === 'de' ? (day ? `${day}. ${month} ${year}` : `${month} ${year}`)
+      : locale === 'es' ? (day ? `${day} de ${month} de ${year}` : `${month} de ${year}`)
+      : (day ? `${day} ${month} ${year}` : `${month} ${year}`);
+    return circa + text;
+  } catch {
+    return circa + fmtYear(date.y, locale);
+  }
+}
+
+type ClueDef = { icon: string; label: string; value: string | undefined; keep: number };
+
+/**
+ * Gli indizi dal piu' difficile al piu' facile. Quelli senza dato nella voce non ci sono; se sono piu' di sei restano i sei piu' utili
+ * (`keep` alto = da tenere), sempre nell'ordine originale. L'ultimo e' il piu' facile.
+ */
 export function getBookClues(item: BookItem, data: BookDataset, locale: SupportedLocale): BookClue[] {
   const nm = (id: string) => nameOfRef(data.names, id, locale);
   const list = (ids: string[] | undefined, max = 3) => (ids ?? []).slice(0, max).map(nm).filter(Boolean).join(' / ');
-  const clues: BookClue[] = [];
-  const add = (icon: string, label: string, value: string | undefined) => { if (value) clues.push({ icon, label, value }); };
+  const date = (d: HistDate | undefined) => formatHistDate(d, locale);
+  const defs: ClueDef[] = [];
+  const add = (icon: string, label: string, value: string | undefined, keep: number) => defs.push({ icon, label, value, keep });
   if (item.kind === 'author') {
-    if (item.pre?.length) add('🏅', BOOK_CLUE.awards[locale], list(item.pre));
-    else add('🎭', BOOK_CLUE.movement[locale], list(item.cor));
-    add('🏷️', BOOK_CLUE.genre[locale], list(item.gen));
-    if (item.nas !== undefined) add('📅', BOOK_CLUE.born[locale], fmtBorn(item.nas, locale));
-    add('📍', BOOK_CLUE.birthplace[locale], list(item.luo, 1));
-    add('🌍', BOOK_CLUE.nationality[locale], list(item.naz, 2));
-    add('📚', BOOK_CLUE.works[locale], list(item.ope));
+    add('📜', BOOK_CLUE.works[locale], list(item.op), 6);
+    add('⚔️', BOOK_CLUE.conflict[locale], list(item.co), 5);
+    add('🕯️', BOOK_CLUE.deathCause[locale], list(item.cm, 2), 3);
+    add('👑', BOOK_CLUE.title[locale], list(item.ti, 2), 4);
+    add('🪦', BOOK_CLUE.deathPlace[locale], list(item.lm, 1), 2);
+    add('📅', BOOK_CLUE.born[locale], date(item.na), 8);
+    add('⌛', BOOK_CLUE.died[locale], date(item.mo), 7);
+    add('📍', BOOK_CLUE.birthplace[locale], list(item.ln, 1), 2);
+    add('🌍', BOOK_CLUE.nationality[locale], list(item.ci, 2), 9);
+    add('💼', BOOK_CLUE.occupation[locale], list(item.pr, 2), 10);
   } else if (item.kind === 'book') {
-    add('🗺️', BOOK_CLUE.setting[locale], list(item.amb, 2));
-    add('🗣️', BOOK_CLUE.language[locale], list(item.lin, 2));
-    add('🏷️', BOOK_CLUE.genre[locale], list(item.gen));
-    if (item.a !== undefined) add('📅', BOOK_CLUE.year[locale], fmtYear(item.a, locale));
-    add('👥', BOOK_CLUE.characters[locale], list(item.per));
-    add('✍️', BOOK_CLUE.author[locale], list(item.aut, 2));
+    add('🌍', BOOK_CLUE.country[locale], list(item.pa, 2), 3);
+    add('📅', BOOK_CLUE.date[locale], date(item.in), 9);
+    add('⌛', BOOK_CLUE.ended[locale], date(item.fi), 2);
+    add('📍', BOOK_CLUE.place[locale], list(item.lu, 2), 8);
+    add('🏆', BOOK_CLUE.winner[locale], list(item.vi, 2), 6);
+    add('🛡️', BOOK_CLUE.participants[locale], list(item.pt, 3), 7);
+    add('🎖️', BOOK_CLUE.commanders[locale], list(item.cd, 3), 5);
+    add('🔗', BOOK_CLUE.partOf[locale], list(item.pd, 1), 10);
   } else {
-    add('💼', BOOK_CLUE.occupation[locale], list(item.mes, 2));
-    add('🏷️', BOOK_CLUE.genre[locale], list(item.gen));
-    if (item.a !== undefined) add('📅', BOOK_CLUE.year[locale], fmtYear(item.a, locale));
-    add('📖', BOOK_CLUE.title[locale], list(item.tit, 1));
-    add('✍️', BOOK_CLUE.author[locale], list(item.aut, 2));
+    add('🌍', BOOK_CLUE.country[locale], list(item.pa, 2), 3);
+    add('📅', BOOK_CLUE.date[locale], date(item.da), 9);
+    add('⌛', BOOK_CLUE.ended[locale], date(item.fi), 2);
+    add('📍', BOOK_CLUE.place[locale], list(item.lu, 2), 8);
+    add('🔥', BOOK_CLUE.cause[locale], list(item.ca, 2), 6);
+    add('👥', BOOK_CLUE.participants[locale], list(item.pt, 3), 7);
+    add('➡️', BOOK_CLUE.consequence[locale], list(item.cs, 2), 6);
+    add('🔗', BOOK_CLUE.partOf[locale], list(item.pd, 1), 10);
   }
-  return clues;
+  let present = defs.filter((c) => c.value);
+  while (present.length > MAX_CLUES) {
+    // Si toglie il meno utile (a parita' il piu' vicino all'inizio); l'ultimo, il piu' facile, non si tocca mai.
+    let drop = 0;
+    for (let k = 1; k < present.length - 1; k += 1) if (present[k].keep < present[drop].keep) drop = k;
+    present = present.filter((_, k) => k !== drop);
+  }
+  return present.map(({ icon, label, value }) => ({ icon, label, value: value as string }));
 }
 
 /** Quanti indizi ha una voce, senza formattare le date. */
@@ -99,16 +158,23 @@ export function clueMultipliers(count: number): number[] {
   return [1, 0.6, 0.3];
 }
 
-export type BookFiles = { autori: RawBook[]; libri: RawBook[]; personaggi: RawBook[]; nomi: BookNames };
+export type BookFiles = { personaggi: RawBook[]; battaglie: RawBook[]; eventi: RawBook[]; nomi: BookNames };
+
+/** Data principale di una voce: nascita del personaggio, inizio della battaglia, data dell'evento. */
+const mainDate = (raw: RawBook, kind: BookKind): HistDate | undefined => (kind === 'author' ? raw.na : kind === 'book' ? raw.in : raw.da);
 
 /** Costruisce i dati senza ancora contare gli indizi di ogni voce (clueCount): e' la parte veloce. */
 function createBookDataset(files: BookFiles): BookDataset {
   const make = (kind: BookKind, raw: RawBook[]): BookItem[] => raw.map((r) => {
     const tier = (r.lv - 1) as 0 | 1 | 2;
-    return { ...r, id: r.i, kind, tier, points: Math.round(BASE_POINTS * TIER_POINTS[tier]), clueCount: 0 };
+    const date = mainDate(r, kind);
+    return {
+      ...r, id: r.i, kind, tier, points: Math.round(BASE_POINTS * TIER_POINTS[tier]), clueCount: 0,
+      year: r.cr === 1 && date && date.p >= 9 ? date.y : undefined,
+    };
   });
   return {
-    items: { author: make('author', files.autori), book: make('book', files.libri), character: make('character', files.personaggi) },
+    items: { author: make('author', files.personaggi), book: make('book', files.battaglie), character: make('character', files.eventi) },
     byId: { author: new Map(), book: new Map(), character: new Map() },
     names: files.nomi,
   };
@@ -136,15 +202,21 @@ export async function buildBookDatasetAsync(files: BookFiles): Promise<BookDatas
 
 const normalName = (item: BookItem): string => (item.n[0] ?? '').trim().toLowerCase();
 const nameKeys = (item: BookItem): string[] => item.n.filter(Boolean).map((n) => n.trim().toLowerCase());
-/** Il gruppo di una voce: la nazionalita' dell'autore, l'autore di un libro o di un personaggio. */
-const groupOf = (item: BookItem): string => (item.kind === 'author' ? item.naz?.[0] : item.aut?.[0]) ?? '';
-/** Per le risposte sbagliate: autori della stessa nazionalita', libri e personaggi dello stesso genere. */
-const similarKey = (item: BookItem): string => (item.kind === 'author' ? item.naz?.[0] : item.gen?.[0]) ?? '';
+/** Il gruppo di una voce: il paese del personaggio, la guerra di cui la battaglia fa parte, il paese dell'evento. */
+const groupOf = (item: BookItem): string => (item.kind === 'author' ? item.ci?.[0] : item.kind === 'book' ? item.pd?.[0] ?? item.pa?.[0] : item.pa?.[0]) ?? '';
+/** Per le risposte sbagliate: voci dello stesso tipo interno (sovrano, condottiero... / battaglia, assedio... / rivoluzione, trattato...). */
+const similarKey = (item: BookItem): string => item.t;
+/** Epoca approssimativa (blocchi di 250 anni dalla data principale): per scegliere risposte sbagliate dello stesso periodo. */
+const eraOf = (item: BookItem): number | undefined => (item.year === undefined ? undefined : Math.floor(item.year / 250));
 
-/** Risposte sbagliate: voci dello stesso tipo, prima simili (stessa nazionalita' o genere) e della stessa fascia; mai due con lo stesso nome. */
+/**
+ * Risposte sbagliate: voci dello stesso tipo di voce, prima dello stesso tipo interno e della stessa epoca e fascia di notorieta',
+ * poi simili solo per tipo, poi qualsiasi della stessa fascia; mai due con lo stesso nome.
+ */
 export function pickBookDistractors(item: BookItem, data: BookDataset): BookItem[] {
   const pool = data.items[item.kind];
   const key = similarKey(item);
+  const era = eraOf(item);
   const chosen: BookItem[] = [];
   const used = new Set<string>(nameKeys(item));
   const add = (candidates: BookItem[], max: number) => {
@@ -158,6 +230,7 @@ export function pickBookDistractors(item: BookItem, data: BookDataset): BookItem
     }
   };
   const near = (c: BookItem) => Math.abs(c.tier - item.tier) <= 1;
+  if (key && era !== undefined) add(pool.filter((c) => similarKey(c) === key && eraOf(c) === era && near(c)), 2);
   if (key) add(pool.filter((c) => similarKey(c) === key && near(c)), 3);
   add(pool.filter(near), OPTIONS);
   add(pool, OPTIONS);

@@ -1,18 +1,18 @@
 /**
- * Dati di autori, libri e personaggi del repository storia-data: scaricati e aggiornati come gli altri gruppi di dati,
- * con una copia inclusa nell'app per il primo avvio.
+ * Dati di personaggi, battaglie ed eventi storici del repository storia-data (cartella generated/wikidata-storia, creata da
+ * tools/pubblica_storia.py): scaricati e aggiornati come gli altri gruppi di dati, con una copia inclusa nell'app per il primo avvio.
  */
 import { createDownloadedStore } from './downloadedData';
 import { buildBookDatasetAsync, type BookDataset, type BookItem, type BookKind, type BookNames, type RawBook } from '../utils/bookFormat';
 
 const store = createDownloadedStore<BookDataset>({
-  folder: 'wikidata-libri',
+  folder: 'wikidata-storia',
   build: async (read) => {
-    const [autori, libri, personaggi, nomi] = await Promise.all([
-      read<RawBook[]>('autori.json'), read<RawBook[]>('libri.json'), read<RawBook[]>('personaggi.json'), read<BookNames>('nomi.json'),
+    const [personaggi, battaglie, eventi, nomi] = await Promise.all([
+      read<RawBook[]>('personaggi.json'), read<RawBook[]>('battaglie.json'), read<RawBook[]>('eventi.json'), read<BookNames>('nomi.json'),
     ]);
-    if (!Array.isArray(autori) || !Array.isArray(libri) || !Array.isArray(personaggi) || !nomi || typeof nomi !== 'object') return null;
-    return buildBookDatasetAsync({ autori, libri, personaggi, nomi });
+    if (!Array.isArray(personaggi) || !Array.isArray(battaglie) || !Array.isArray(eventi) || !nomi || typeof nomi !== 'object') return null;
+    return buildBookDatasetAsync({ personaggi, battaglie, eventi, nomi });
   },
 });
 

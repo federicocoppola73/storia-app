@@ -4,14 +4,6 @@ import type { DataManifest } from '../services/downloadedData';
 /** Dati inclusi nell'app per il primo avvio (caricati solo quando servono). */
 export type BundledSet = { manifest: DataManifest; files: Record<string, () => unknown> };
 
-export const BUNDLED: Record<string, BundledSet> = {
-  'wikidata-libri': {
-    manifest: require('../../assets/data/wikidata-libri/manifest.json') as DataManifest,
-    files: {
-      'autori.json': () => require('../../assets/data/wikidata-libri/autori.json'),
-      'libri.json': () => require('../../assets/data/wikidata-libri/libri.json'),
-      'personaggi.json': () => require('../../assets/data/wikidata-libri/personaggi.json'),
-      'nomi.json': () => require('../../assets/data/wikidata-libri/nomi.json'),
-    },
-  },
-};
+// Ancora vuoto: i dati storici (storia-data/generated/wikidata-storia) si incorporano con tools/dati/incorpora_dati.py
+// quando l'estrazione e' finita. Finche' e' vuoto l'app li scarica al primo avvio (serve la rete).
+export const BUNDLED: Record<string, BundledSet> = {};

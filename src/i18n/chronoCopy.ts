@@ -5,9 +5,9 @@ type L = Record<SupportedLocale, string>;
 const l = (it: string, en: string, es: string, fr: string, de: string): L => ({ it, en, es, fr, de });
 
 export const CHRONO_QUESTION = {
-  book: l('Ordina i libri per anno di pubblicazione', 'Sort the books by publication year', 'Ordena los libros por año de publicación', 'Classe les livres par année de publication', 'Sortiere die Bücher nach Erscheinungsjahr'),
-  author: l('Ordina gli autori per anno di nascita', 'Sort the authors by birth year', 'Ordena a los autores por año de nacimiento', 'Classe les auteurs par année de naissance', 'Sortiere die Autoren nach Geburtsjahr'),
-  character: l('Ordina i personaggi per anno di prima apparizione', 'Sort the characters by first appearance', 'Ordena los personajes por año de primera aparición', 'Classe les personnages par année de première apparition', 'Sortiere die Figuren nach dem Jahr des ersten Auftritts'),
+  author: l('Ordina i personaggi per anno di nascita', 'Sort the historical figures by birth year', 'Ordena a los personajes por año de nacimiento', 'Classe les personnages par année de naissance', 'Sortiere die Persönlichkeiten nach Geburtsjahr'),
+  book: l('Ordina le battaglie per anno di inizio', 'Sort the battles by the year they began', 'Ordena las batallas por año de inicio', 'Classe les batailles par année de début', 'Sortiere die Schlachten nach Beginn'),
+  character: l('Ordina gli eventi per anno', 'Sort the events by year', 'Ordena los acontecimientos por año', 'Classe les événements par année', 'Sortiere die Ereignisse nach Jahr'),
 } as const;
 
 export const CHRONO_TEXT = {

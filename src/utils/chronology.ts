@@ -1,5 +1,5 @@
 /**
- * Logica della modalita' Cronologia: 4 carte (libri, autori o personaggi) da mettere in ordine di anno, dal piu' antico al piu' recente.
+ * Logica della modalita' Cronologia: 4 carte (personaggi, battaglie o eventi) da mettere in ordine di anno, dal piu' antico al piu' recente.
  * Qui c'e' solo la parte senza schermate: scelta delle carte per difficolta', controllo dei tentativi, punti e aiuti.
  *
  * La difficolta' e' la distanza in anni tra una carta e la successiva, in ordine di anno (mai 0: due carte con lo stesso anno
@@ -17,20 +17,20 @@ export const CHRONO_MAX_ATTEMPTS = 4;
 /** Punti di un round risolto al primo, secondo, terzo, quarto tentativo. */
 export const CHRONO_POINTS = [100, 70, 45, 25];
 
-/** Anni tra una carta e la successiva (minimo e massimo). */
+/** Anni tra una carta e la successiva (minimo e massimo): la storia copre migliaia di anni, quindi i passi sono piu' lunghi che per i libri. */
 export const CHRONO_GAPS: Record<ChronoLevel, { min: number; max: number }> = {
-  veryEasy: { min: 10, max: 120 },
-  easy: { min: 5, max: 9 },
-  medium: { min: 3, max: 4 },
-  hard: { min: 1, max: 2 },
+  veryEasy: { min: 60, max: 600 },
+  easy: { min: 20, max: 59 },
+  medium: { min: 6, max: 19 },
+  hard: { min: 1, max: 5 },
 };
 /** Livello di notorieta' piu' alto ammesso (1 = molto noti, 2 = noti, 3 = anche i meno noti). */
 export const CHRONO_MAX_FAME_LEVEL: Record<ChronoLevel, 1 | 2 | 3> = { veryEasy: 1, easy: 2, medium: 3, hard: 3 };
-/** Le epoche da cui si parte (una a caso, poi si va avanti nel tempo): cosi' non escono quasi solo libri moderni. */
-const ERA_STARTS = [-Infinity, 1800, 1900, 2000];
+/** Le epoche da cui si parte (una a caso, poi si va avanti nel tempo): antichita', medioevo, eta' moderna, '800 e '900. */
+const ERA_STARTS = [-Infinity, 0, 500, 1000, 1500, 1800, 1900];
 const ATTEMPTS_PER_ROUND = 80;
 
-/** Una carta: un codice e l'anno (nascita dell'autore, anno del libro, prima apparizione del personaggio). */
+/** Una carta: un codice e l'anno (nascita del personaggio, inizio della battaglia, data dell'evento). */
 export type ChronoEntry = { id: string; year: number };
 export type ChronoRound = {
   level: ChronoLevel;
@@ -40,19 +40,13 @@ export type ChronoRound = {
   solution: string[];
 };
 
-/** Anno di una voce dei dati: `a` per libri e personaggi, `nas` (numero o AAAA-MM-GG) per gli autori. */
-export function chronoYearOf(raw: { a?: number; nas?: number | string }): number | undefined {
-  if (typeof raw.a === 'number') return raw.a;
-  if (typeof raw.nas === 'number') return raw.nas;
-  if (typeof raw.nas === 'string') {
-    const year = parseInt(raw.nas.split('-')[0], 10);
-    return Number.isFinite(year) ? year : undefined;
-  }
-  return undefined;
+/** Anno di una voce dei dati: `year` c'e' solo se la data principale e' precisa almeno all'anno (vedi bookFormat.ts). */
+export function chronoYearOf(raw: { year?: number }): number | undefined {
+  return typeof raw.year === 'number' && Number.isFinite(raw.year) ? raw.year : undefined;
 }
 
 /** Le carte possibili per un livello: voci con l'anno e abbastanza note per quel livello. Un codice una sola volta. */
-export function chronoPool<T extends { id: string; lv: number; a?: number; nas?: number | string }>(items: T[], level: ChronoLevel): ChronoEntry[] {
+export function chronoPool<T extends { id: string; lv: number; year?: number }>(items: T[], level: ChronoLevel): ChronoEntry[] {
   const maxLevel = CHRONO_MAX_FAME_LEVEL[level];
   const out: ChronoEntry[] = [];
   const seen = new Set<string>();
@@ -121,12 +115,12 @@ export const CHRONO_GAME_LENGTH = 10;
 export const CHRONO_MIX: Record<ChronoLevel, number> = { veryEasy: 2, easy: 3, medium: 3, hard: 2 };
 
 /**
- * Una partita di 10 round per un tipo (libri, autori o personaggi): livelli mescolati secondo CHRONO_MIX, in ordine casuale,
- * senza mai ripetere una carta nella stessa partita. `items` sono le voci dei dati di quel tipo (con `id`, `lv` e `a` o `nas`);
+ * Una partita di 10 round per un tipo (personaggi, battaglie o eventi): livelli mescolati secondo CHRONO_MIX, in ordine casuale,
+ * senza mai ripetere una carta nella stessa partita. `items` sono le voci dei dati di quel tipo (con `id`, `lv` e `year`);
  * `exclude` sono codici da evitare (per esempio quelli visti di recente).
  * Se un livello non riesce a comporre un round se ne prova un altro, cosi' la partita ha sempre 10 round se i dati bastano.
  */
-export function createChronoGame<T extends { id: string; lv: number; a?: number; nas?: number | string }>(
+export function createChronoGame<T extends { id: string; lv: number; year?: number }>(
   items: T[], exclude?: ReadonlySet<string>,
 ): ChronoRound[] {
   const levels = shuffle(CHRONO_LEVELS.flatMap((level) => Array<ChronoLevel>(CHRONO_MIX[level]).fill(level)));

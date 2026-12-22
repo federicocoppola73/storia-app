@@ -1,7 +1,8 @@
-// Prova la logica di Cronologia (src/utils/chronology.ts) sui dati veri dell'app.
+// Prova la logica di Cronologia (src/utils/chronology.ts). Senza argomenti usa voci inventate (anni da 3000 a.C. a oggi);
+// con la cartella dei dati veri (storia-data/generated/wikidata-storia) li usa.
 // Uso (dalla cartella del progetto), in due passi:
 //   1) compila:  npx tsc --target es2020 --module commonjs --skipLibCheck --outDir .prova-cronologia src/utils/chronology.ts tools/prova-cronologia.ts
-//   2) esegui:  node .prova-cronologia/tools/prova-cronologia.js
+//   2) esegui:  node .prova-cronologia/tools/prova-cronologia.js [../storia-data/generated/wikidata-storia]
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import {
@@ -11,16 +12,29 @@ import {
 } from '../src/utils/chronology';
 import { withSeed } from '../src/utils/rng';
 
-const dir = join(__dirname, '..', '..', 'assets', 'data', 'wikidata-libri');
-const load = (file: string) => (JSON.parse(readFileSync(join(dir, file), 'utf8')) as { i: string; lv: number; a?: number; nas?: number | string }[])
-  .map((r) => ({ ...r, id: r.i }));
-const kinds = { libri: load('libri.json'), autori: load('autori.json'), personaggi: load('personaggi.json') };
+type Voce = { id: string; lv: number; year?: number };
+const arg = process.argv[2];
+function datiVeri(dir: string): Record<string, Voce[]> {
+  // data principale: nascita (na) dei personaggi, inizio (in) delle battaglie, data (da) degli eventi; vale solo se `cr` e' 1 (precisa all'anno)
+  const load = (file: string, key: string): Voce[] => (JSON.parse(readFileSync(join(dir, file), 'utf8')) as Record<string, any>[])
+    .map((r) => ({ id: r.i as string, lv: r.lv as number, year: r.cr === 1 && r[key] && r[key].p >= 9 ? (r[key].y as number) : undefined }));
+  return { personaggi: load('personaggi.json', 'na'), battaglie: load('battaglie.json', 'in'), eventi: load('eventi.json', 'da') };
+}
+function datiInventati(): Record<string, Voce[]> {
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const make = (prefix: string, n: number): Voce[] => Array.from({ length: n }, (_, k) => ({
+    id: `${prefix}${k}`, lv: 1 + Math.floor(rnd() * 3), year: Math.round(-3000 + 5020 * Math.pow(rnd(), 0.35)),
+  }));
+  return { personaggi: make('P', 3000), battaglie: make('B', 1800), eventi: make('E', 1500) };
+}
+const kinds = arg ? datiVeri(arg) : datiInventati();
 
 let errors = 0;
 const check = (ok: boolean, text: string) => { if (!ok) { errors += 1; console.error('ERRORE:', text); } };
 
 // regole di base
-check(chronoYearOf({ nas: '1946-06-14' }) === 1946 && chronoYearOf({ nas: -700 }) === -700 && chronoYearOf({ a: 1887 }) === 1887 && chronoYearOf({}) === undefined, 'anno');
+check(chronoYearOf({ year: 1946 }) === 1946 && chronoYearOf({ year: -700 }) === -700 && chronoYearOf({}) === undefined, 'anno');
 check(formatChronoYear(-650, 'it') === '650 a.C.' && formatChronoYear(1887, 'en') === '1887', 'formato anno');
 check(chronoPoints(1) === 100 && chronoPoints(2) === 70 && chronoPoints(3) === 45 && chronoPoints(4) === 25 && chronoPoints(5) === 0 && chronoPoints(0) === 0, 'punti');
 check(chronoCountsAsCorrect(4) && !chronoCountsAsCorrect(5) && !chronoCountsAsCorrect(null) && chronoCountsAsAccurate(1) && !chronoCountsAsAccurate(2), 'conteggi');
@@ -49,7 +63,7 @@ for (const [kind, items] of Object.entries(kinds)) {
       check(round.solution.every((id) => items.find((x) => x.id === id && x.lv <= CHRONO_MAX_FAME_LEVEL[level])), `${kind}/${level}: notorieta'`);
       check(JSON.stringify(round) === JSON.stringify(withSeed(`${kind}-${level}-${n}`, () => createChronoRound(pool, level))), `${kind}/${level}: stesso seme, stesso round`);
       span += years[3] - years[0];
-      eras[years[0] < 1800 ? 0 : years[0] < 1900 ? 1 : years[0] < 2000 ? 2 : 3] += 1;
+      eras[years[0] < 0 ? 0 : years[0] < 1000 ? 1 : years[0] < 1800 ? 2 : 3] += 1;
       round.solution.forEach((id) => used.add(id));
       // aiuti
       const reveal = withSeed(`r${n}`, () => pickChronoReveal(round));
@@ -63,7 +77,7 @@ for (const [kind, items] of Object.entries(kinds)) {
     const ex = withSeed('ex', () => createChronoRound(pool, level, exclude));
     check(ex === null || ex.solution.every((id) => !exclude.has(id)), `${kind}/${level}: esclusi`);
     console.log(`  ${level.padEnd(11)} carte ${String(pool.length).padStart(4)}  riusciti ${ROUNDS - failed}/${ROUNDS}  distinte usate ${String(used.size).padStart(4)}  ` +
-      `distanza media tra prima e ultima ${Math.round(span / Math.max(1, ROUNDS - failed))} anni  epoche di partenza (<1800/1800s/1900s/2000+) ${eras.join('/')}`);
+      `distanza media tra prima e ultima ${Math.round(span / Math.max(1, ROUNDS - failed))} anni  epoche di partenza (a.C./0-999/1000-1799/1800+) ${eras.join('/')}`);
     check(failed === 0, `${kind}/${level}: ${failed} round non riusciti`);
   }
 }

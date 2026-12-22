@@ -9,7 +9,7 @@ src/data/bundledData.ts. Da rifare prima di ogni build di rilascio (o quando i d
 """
 import hashlib, json, os, shutil, sys
 
-CARTELLE = ['wikidata-libri']
+CARTELLE = ['wikidata-storia']
 
 
 def main():
