@@ -36,6 +36,14 @@ export const kk = {
   greenBadgeA: '#879184',
   greenBadgeB: '#5E695B',
   track: '#3A1D27',
+  /** Bordeaux piu' chiaro (riquadri), verde salvia scuro (riquadri) e bordo oro per i riquadri colorati. */
+  wineA: '#8E4C61',
+  wineB: '#703548',
+  sageA: '#7F8D7B',
+  sageB: '#5D6B5A',
+  tileBorder: 'rgba(195,161,93,0.6)',
+  onTile: '#FBF4E6',
+  onTileSoft: '#EBDDC8',
 } as const;
 
 /** Font families loaded in App.tsx (Barlow family, closest match to the mockup lettering). */

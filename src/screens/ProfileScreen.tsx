@@ -352,16 +352,16 @@ export default function ProfileScreen({ locale, authUser, userProfile, onBack, o
       {avatarOpen ? <AvatarModal locale={locale} initial={nickname.slice(0, 1).toUpperCase()} current={shownAvatar} completed={cards.completed} onSelect={chooseAvatar} onClose={() => setAvatarOpen(false)} /> : null}
 
       <Pressable onPress={onViewCollections} accessibilityRole="button">
-        <KCard cream style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.ink }}>{collectionsCopy(locale).open}</KText>
-          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: kk.inkAccent }}>{cards.owned}/{TOTAL_CARDS}  ›</KText>
+        <KCard tone="wine" style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
+          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.onTile }}>{collectionsCopy(locale).open}</KText>
+          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: '#F0D58F' }}>{cards.owned}/{TOTAL_CARDS}  ›</KText>
         </KCard>
       </Pressable>
 
       <Pressable onPress={onViewBadges} accessibilityRole="button">
-        <KCard style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
-          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.white }}>{badgesCopy(locale).open}</KText>
-          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: kk.yellow }}>{badgesDone}/{TOTAL_BADGE_LEVELS}  ›</KText>
+        <KCard tone="sage" style={{ marginHorizontal: s(15), marginTop: s(10), padding: s(14), flexDirection: 'row', justifyContent: 'space-between' }}>
+          <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(22), color: kk.onTile }}>{badgesCopy(locale).open}</KText>
+          <KText style={{ fontFamily: fonts.condHeavy, fontSize: s(22), color: '#F6E3A8' }}>{badgesDone}/{TOTAL_BADGE_LEVELS}  ›</KText>
         </KCard>
       </Pressable>
 

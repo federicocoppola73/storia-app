@@ -98,11 +98,11 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
 
       {/* duels banner */}
       <Pressable onPress={onOpenDuels} accessibilityRole="button" accessibilityLabel={DUEL_BANNER[locale].title} style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
-        <LinearGradient colors={[kk.creamA, kk.creamB]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(6), marginTop: s(15), minHeight: s(84), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(133,107,51,0.75)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(14) }}>
+        <LinearGradient colors={[kk.sageA, kk.sageB]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(6), marginTop: s(15), minHeight: s(84), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.8)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(14) }}>
           <KText style={{ fontSize: s(38) }}>⚔️</KText>
           <View style={{ flex: 1, marginLeft: s(12) }}>
-            <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(28), color: kk.ink }}>{DUEL_BANNER[locale].title}</KText>
-            <KText numberOfLines={2} style={{ fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(18), color: kk.inkSoft }}>{DUEL_BANNER[locale].text}</KText>
+            <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(28), color: kk.onTile }}>{DUEL_BANNER[locale].title}</KText>
+            <KText numberOfLines={2} style={{ fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(18), color: kk.onTileSoft }}>{DUEL_BANNER[locale].text}</KText>
           </View>
           <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ height: s(30), paddingHorizontal: s(16), borderRadius: s(15), alignItems: 'center', justifyContent: 'center' }}>
             <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(18), color: kk.navyText }}>{DUEL_BANNER[locale].cta}</KText>
@@ -140,23 +140,23 @@ function MissionRow({ mission, locale, s, onPress }: { mission: Mission; locale:
   const barColors: [string, string] = mission.accent === 'green' ? ['#92B387', '#69915C'] : [kk.yellowTop, kk.yellowBottom];
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={pickText(mission.title, locale)} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
-    <LinearGradient colors={[kk.creamA, kk.creamB]} style={{ height: s(77), borderRadius: s(20), borderWidth: 1, borderColor: kk.creamBorder, flexDirection: 'row', overflow: 'hidden' }}>
+    <LinearGradient colors={[kk.wineA, kk.wineB]} style={{ height: s(77), borderRadius: s(20), borderWidth: 1, borderColor: kk.tileBorder, flexDirection: 'row', overflow: 'hidden' }}>
       <View style={{ width: s(93), justifyContent: 'center', paddingLeft: s(13) }}>
         <Image source={missionIcons[mission.icon] ?? img.missionTrophy} resizeMode="cover" style={{ width: s(63), height: s(63), borderRadius: s(16) }} />
       </View>
       <View style={{ flex: 1, justifyContent: 'center', paddingRight: s(6) }}>
-        <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(20), lineHeight: s(22), color: kk.ink }}>{pickText(mission.title, locale)}</KText>
-        <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(15.5), lineHeight: s(18), color: kk.inkSoft }}>{pickText(mission.description, locale)}</KText>
+        <KText numberOfLines={1} style={{ fontFamily: fonts.bold, fontSize: s(20), lineHeight: s(22), color: kk.onTile }}>{pickText(mission.title, locale)}</KText>
+        <KText numberOfLines={1} style={{ fontFamily: fonts.semi, fontSize: s(15.5), lineHeight: s(18), color: kk.onTileSoft }}>{pickText(mission.description, locale)}</KText>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: s(4) }}>
-          <View style={{ width: s(136), height: s(10), borderRadius: s(5), backgroundColor: kk.creamTrack, overflow: 'hidden' }}>
+          <View style={{ width: s(136), height: s(10), borderRadius: s(5), backgroundColor: 'rgba(36,14,22,0.45)', overflow: 'hidden' }}>
             <LinearGradient colors={barColors} style={{ width: `${Math.round(fraction * 100)}%`, height: '100%', borderRadius: s(5) }} />
           </View>
-          <KText style={{ fontFamily: fonts.bold, fontSize: s(19), color: kk.ink, marginLeft: s(11) }}>{mission.current} / {mission.target}</KText>
+          <KText style={{ fontFamily: fonts.bold, fontSize: s(19), color: kk.onTile, marginLeft: s(11) }}>{mission.current} / {mission.target}</KText>
         </View>
       </View>
-      <View style={{ width: s(91), alignItems: 'center', justifyContent: 'center', flexDirection: 'row', backgroundColor: 'rgba(141,98,34,0.10)', borderLeftWidth: 1, borderLeftColor: 'rgba(113,78,28,0.25)' }}>
+      <View style={{ width: s(91), alignItems: 'center', justifyContent: 'center', flexDirection: 'row', backgroundColor: 'rgba(36,14,22,0.28)', borderLeftWidth: 1, borderLeftColor: 'rgba(195,161,93,0.35)' }}>
         <Star size={s(18)} />
-        <KText style={{ fontFamily: fonts.heavy, fontSize: s(15.5), color: kk.inkAccent, marginLeft: s(3) }}>+{mission.rewardXp} XP</KText>
+        <KText style={{ fontFamily: fonts.heavy, fontSize: s(15.5), color: '#F0D58F', marginLeft: s(3) }}>+{mission.rewardXp} XP</KText>
       </View>
     </LinearGradient>
     </Pressable>

@@ -15,12 +15,14 @@ const MODE_ART = { author: img.modeAuthor, book: img.modeBook, character: img.mo
 const MODE_TITLE: Record<QuizKind, string> = { author: 'PERSON ID', book: 'WAR ID', character: 'EVENT ID', 'chrono-author': 'CHRONO PERSON', 'chrono-book': 'CHRONO WAR', 'chrono-character': 'CHRONO EVENT' };
 
 /** Card with the same look as the Home / Sfide cards. */
-export function KCard({ children, style, cream = false }: { children: React.ReactNode; style?: object; cream?: boolean }) {
+export function KCard({ children, style, cream = false, tone }: { children: React.ReactNode; style?: object; cream?: boolean; tone?: 'wine' | 'sage' }) {
   const s = useS();
+  const colors: [string, string] = tone === 'wine' ? [kk.wineA, kk.wineB] : tone === 'sage' ? [kk.sageA, kk.sageB] : cream ? [kk.creamA, kk.creamB] : ['#481F2D', '#391924'];
+  const light = cream || !!tone;
   return (
     <LinearGradient
-      colors={cream ? [kk.creamA, kk.creamB] : ['#481F2D', '#391924']}
-      style={[{ borderRadius: s(20), borderWidth: 1, borderColor: cream ? kk.creamBorder : kk.creamBorder, overflow: 'hidden' }, cream ? { shadowColor: '#644817', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 } : null, style]}
+      colors={colors}
+      style={[{ borderRadius: s(20), borderWidth: 1, borderColor: tone ? kk.tileBorder : kk.creamBorder, overflow: 'hidden' }, light ? { shadowColor: '#644817', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 } : null, style]}
     >
       {children}
     </LinearGradient>
