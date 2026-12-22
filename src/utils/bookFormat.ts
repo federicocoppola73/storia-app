@@ -100,7 +100,10 @@ type ClueDef = { icon: string; label: string; value: string | undefined; keep: n
  */
 export function getBookClues(item: BookItem, data: BookDataset, locale: SupportedLocale): BookClue[] {
   const nm = (id: string) => nameOfRef(data.names, id, locale);
-  const list = (ids: string[] | undefined, max = 3) => (ids ?? []).slice(0, max).map(nm).filter(Boolean).join(' / ');
+  // Un indizio non deve contenere il nome della risposta (in nessuna lingua): "Miracoli di Gesu'" per Gesu' la rivelerebbe.
+  const own = (item.n ?? []).map((x) => x.toLowerCase()).filter((x) => x.length >= 4);
+  const spoils = (name: string) => { const low = name.toLowerCase(); return own.some((x) => low.includes(x)); };
+  const list = (ids: string[] | undefined, max = 3) => (ids ?? []).map(nm).filter((x) => x && !spoils(x)).slice(0, max).join(' / ');
   const date = (d: HistDate | undefined) => formatHistDate(d, locale);
   const defs: ClueDef[] = [];
   const add = (icon: string, label: string, value: string | undefined, keep: number) => defs.push({ icon, label, value, keep });
