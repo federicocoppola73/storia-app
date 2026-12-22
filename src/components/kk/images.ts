@@ -14,6 +14,7 @@ export const img = {
   cardDailySfide: require('../../../assets/ui/card_daily_sfide.jpg'),
   thumbToday: require('../../../assets/ui/thumb_today.jpg'),
   bannerTournament: require('../../../assets/ui/banner_tournament.jpg'),
+  bannerDuels: require('../../../assets/ui/banner_duels.jpg'),
   missionTrophy: require('../../../assets/ui/mission_trophy.png'),
   missionScout: require('../../../assets/ui/mission_scout.png'),
   missionFire: require('../../../assets/ui/mission_fire.png'),

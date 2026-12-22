@@ -98,21 +98,25 @@ export default function ChallengesScreen({ locale, dailyChallenge, missions, sho
 
       {/* duels banner */}
       <Pressable onPress={onOpenDuels} accessibilityRole="button" accessibilityLabel={DUEL_BANNER[locale].title} style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
-        <LinearGradient colors={[kk.sageA, kk.sageB]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ marginHorizontal: s(6), marginTop: s(15), minHeight: s(84), borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.8)', flexDirection: 'row', alignItems: 'center', paddingHorizontal: s(14) }}>
-          <KText style={{ fontSize: s(38) }}>⚔️</KText>
-          <View style={{ flex: 1, marginLeft: s(12) }}>
-            <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(28), color: kk.onTile }}>{DUEL_BANNER[locale].title}</KText>
-            <KText numberOfLines={2} style={{ fontFamily: fonts.semi, fontSize: s(14.5), lineHeight: s(18), color: kk.onTileSoft }}>{DUEL_BANNER[locale].text}</KText>
+        <View style={{ marginHorizontal: s(6), marginTop: s(15), height: s(96) }}>
+          <View style={{ flex: 1, borderRadius: s(20), borderWidth: 1.5, borderColor: 'rgba(195,161,93,0.8)', overflow: 'hidden' }}>
+            <Art source={img.bannerDuels} resizeMode="cover" />
+            <View style={{ position: 'absolute', left: s(150), right: s(12), top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <KText numberOfLines={1} style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(28), color: kk.onTile, textShadowColor: 'rgba(0,0,0,0.5)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 3 }}>{DUEL_BANNER[locale].title}</KText>
+                <KText numberOfLines={2} style={{ fontFamily: fonts.semi, fontSize: s(13.5), lineHeight: s(17), color: kk.onTileSoft }}>{DUEL_BANNER[locale].text}</KText>
+              </View>
+              <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ marginLeft: s(8), height: s(30), paddingHorizontal: s(14), borderRadius: s(15), alignItems: 'center', justifyContent: 'center' }}>
+                <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(18), color: kk.navyText }}>{DUEL_BANNER[locale].cta}</KText>
+              </LinearGradient>
+            </View>
           </View>
-          <LinearGradient colors={[kk.yellowTop, kk.yellowBottom]} style={{ height: s(30), paddingHorizontal: s(16), borderRadius: s(15), alignItems: 'center', justifyContent: 'center' }}>
-            <KText style={{ fontFamily: fonts.condHeavyItalic, fontSize: s(18), color: kk.navyText }}>{DUEL_BANNER[locale].cta}</KText>
-          </LinearGradient>
           {duelBadge > 0 ? (
             <View style={{ position: 'absolute', top: s(-6), right: s(-2), minWidth: s(26), height: s(26), borderRadius: s(13), paddingHorizontal: s(6), backgroundColor: '#FF4D4D', borderWidth: 2, borderColor: kk.creamA, alignItems: 'center', justifyContent: 'center' }}>
               <KText style={{ fontFamily: fonts.heavy, fontSize: s(15), color: kk.ink }}>{duelBadge}</KText>
             </View>
           ) : null}
-        </LinearGradient>
+        </View>
       </Pressable>
 
       {/* tournament banner */}
