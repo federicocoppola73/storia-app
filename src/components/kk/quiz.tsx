@@ -12,7 +12,7 @@ import { playSound } from '../../services/sound';
 export type QuizKind = 'author' | 'book' | 'character' | 'chrono-author' | 'chrono-book' | 'chrono-character';
 
 const MODE_ART = { author: img.modeAuthor, book: img.modeBook, character: img.modeCharacter, 'chrono-author': img.modeChronoAuthor, 'chrono-book': img.modeChronoBook, 'chrono-character': img.modeChronoCharacter } as const;
-const MODE_TITLE: Record<QuizKind, string> = { author: 'AUTHOR ID', book: 'BOOK ID', character: 'CHARACTER ID', 'chrono-author': 'CHRONO AUTHOR', 'chrono-book': 'CHRONO BOOK', 'chrono-character': 'CHRONO CHARACTER' };
+const MODE_TITLE: Record<QuizKind, string> = { author: 'PERSON ID', book: 'WAR ID', character: 'EVENT ID', 'chrono-author': 'CHRONO PERSON', 'chrono-book': 'CHRONO WAR', 'chrono-character': 'CHRONO EVENT' };
 
 /** Card with the same look as the Home / Sfide cards. */
 export function KCard({ children, style, cream = false }: { children: React.ReactNode; style?: object; cream?: boolean }) {

@@ -11,12 +11,12 @@ type Props = { locale: SupportedLocale; authUser: User; onBack: () => void };
 type ModeStats = { matches: number; correctAnswers: number; totalQuestions: number };
 
 const MODES = [
-  { id:'author', labels:{it:'AUTORI',en:'AUTHORS',es:'AUTORES',fr:'AUTEURS',de:'AUTOREN'} },
-  { id:'book', labels:{it:'LIBRI',en:'BOOKS',es:'LIBROS',fr:'LIVRES',de:'BÜCHER'} },
-  { id:'character', labels:{it:'PERSONAGGI',en:'CHARACTERS',es:'PERSONAJES',fr:'PERSONNAGES',de:'FIGUREN'} },
-  { id:'chrono-author', labels:{it:'CHRONO AUTORI',en:'CHRONO AUTHORS',es:'CHRONO AUTORES',fr:'CHRONO AUTEURS',de:'CHRONO AUTOREN'} },
-  { id:'chrono-book', labels:{it:'CHRONO LIBRI',en:'CHRONO BOOKS',es:'CHRONO LIBROS',fr:'CHRONO LIVRES',de:'CHRONO BÜCHER'} },
-  { id:'chrono-character', labels:{it:'CHRONO PERSONAGGI',en:'CHRONO CHARACTERS',es:'CHRONO PERSONAJES',fr:'CHRONO PERSONNAGES',de:'CHRONO FIGUREN'} },
+  { id:'author', labels:{it:'PERSON ID',en:'PERSON ID',es:'PERSON ID',fr:'PERSON ID',de:'PERSON ID'} },
+  { id:'book', labels:{it:'WAR ID',en:'WAR ID',es:'WAR ID',fr:'WAR ID',de:'WAR ID'} },
+  { id:'character', labels:{it:'EVENT ID',en:'EVENT ID',es:'EVENT ID',fr:'EVENT ID',de:'EVENT ID'} },
+  { id:'chrono-author', labels:{it:'CHRONO PERSON',en:'CHRONO PERSON',es:'CHRONO PERSON',fr:'CHRONO PERSON',de:'CHRONO PERSON'} },
+  { id:'chrono-book', labels:{it:'CHRONO WAR',en:'CHRONO WAR',es:'CHRONO WAR',fr:'CHRONO WAR',de:'CHRONO WAR'} },
+  { id:'chrono-character', labels:{it:'CHRONO EVENT',en:'CHRONO EVENT',es:'CHRONO EVENT',fr:'CHRONO EVENT',de:'CHRONO EVENT'} },
 ] as const;
 
 const EMPTY_STATS = (): ModeStats => ({ matches: 0, correctAnswers: 0, totalQuestions: 0 });

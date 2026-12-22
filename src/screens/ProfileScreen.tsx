@@ -63,12 +63,12 @@ type MatchResult = {
 };
 
 const MODE_LABELS: Record<string, Record<SupportedLocale, string>> = {
-  author:{it:'Autore ID',en:'Author ID',es:'Autor ID',fr:'Auteur ID',de:'Autoren-ID'},
-  book:{it:'Libro ID',en:'Book ID',es:'Libro ID',fr:'Livre ID',de:'Buch-ID'},
-  character:{it:'Personaggio ID',en:'Character ID',es:'Personaje ID',fr:'Personnage ID',de:'Figuren-ID'},
-  'chrono-author':{it:'Chrono Autore',en:'Chrono Author',es:'Chrono Autor',fr:'Chrono Auteur',de:'Chrono Autor'},
-  'chrono-book':{it:'Chrono Libro',en:'Chrono Book',es:'Chrono Libro',fr:'Chrono Livre',de:'Chrono Buch'},
-  'chrono-character':{it:'Chrono Personaggio',en:'Chrono Character',es:'Chrono Personaje',fr:'Chrono Personnage',de:'Chrono Figur'},
+  author:{it:'Person ID',en:'Person ID',es:'Person ID',fr:'Person ID',de:'Person ID'},
+  book:{it:'War ID',en:'War ID',es:'War ID',fr:'War ID',de:'War ID'},
+  character:{it:'Event ID',en:'Event ID',es:'Event ID',fr:'Event ID',de:'Event ID'},
+  'chrono-author':{it:'Chrono Person',en:'Chrono Person',es:'Chrono Person',fr:'Chrono Person',de:'Chrono Person'},
+  'chrono-book':{it:'Chrono War',en:'Chrono War',es:'Chrono War',fr:'Chrono War',de:'Chrono War'},
+  'chrono-character':{it:'Chrono Event',en:'Chrono Event',es:'Chrono Event',fr:'Chrono Event',de:'Chrono Event'},
 };
 
 export default function ProfileScreen({ locale, authUser, userProfile, onBack, onTabPress, onSignOut, onViewAllHistory, onViewStatistics, onViewCollections, onViewBadges, rank, nationalRank, pointsGlobalRank, pointsNationalRank, onOpenLeaderboard }: Props) {
