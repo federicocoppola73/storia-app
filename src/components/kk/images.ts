@@ -1,6 +1,7 @@
 /** Illustrations and icons of the Home / Sfide / Gioca screens (assets/ui). */
 export const img = {
   logo: require('../../../assets/ui/logo.png'),
+  logoHome: require('../../../assets/ui/logo_home.png'),
   bgHomeTop: require('../../../assets/ui/bg_home_top.jpg'),
   shield: require('../../../assets/ui/shield.png'),
   iconScissors: require('../../../assets/ui/icon_scissors.png'),

@@ -51,7 +51,7 @@ export default function HomeScreen({ locale, xp, level, hints, dailyChallenge, d
     <KKScreen locale={locale} activeTab="home" onTabPress={onTabPress} backdrop={backdrop}>
       {/* HERO: logo, greeting (the character is part of the backdrop) */}
       <View style={{ height: s(218) }}>
-        <Image source={img.logo} resizeMode="contain" style={{ position: 'absolute', left: s(16), top: s(6), width: s(88), height: s(88) }} />
+        <Image source={img.logoHome} resizeMode="contain" style={{ position: 'absolute', left: s(14), top: s(6), width: s(86), height: s(86) }} />
         <Pressable onPress={onOpenSettings} accessibilityRole="button" accessibilityLabel={t.settings} style={[styles.gear, { right: s(15), top: s(5), width: s(38), height: s(38), borderRadius: s(19) }]}>
           <Image source={img.iconGear} resizeMode="contain" style={{ width: s(23), height: s(23) }} />
         </Pressable>
