@@ -24,7 +24,14 @@
       "bundleIdentifier": "com.chroniclehound.app",
       "usesAppleSignIn": true,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleLocalizations": [
+          "it",
+          "en",
+          "es",
+          "fr",
+          "de"
+        ]
       }
     },
     "android": {
@@ -65,6 +72,11 @@
         }
       ]
     ],
-    "owner": "fc.developer"
+    "owner": "fc.developer",
+    "extra": {
+      "eas": {
+        "projectId": "db5f39cc-6094-4d62-87b6-3240fd3d0673"
+      }
+    }
   }
 }
