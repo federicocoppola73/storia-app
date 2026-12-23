@@ -455,7 +455,7 @@ function AppContent() {
     return (
       <View style={styles.splash}>
         <StatusBar hidden />
-        <Image source={require('./assets/brand/splash.png')} style={styles.splashImage} resizeMode="cover" accessibilityLabel="Chronicle Hound" />
+        <Image source={require('./assets/brand/splash-tall.png')} style={styles.splashImage} resizeMode="cover" accessibilityLabel="Chronicle Hound" />
         <Text style={styles.version}>{({it:'VERSIONE',en:'VERSION',es:'VERSIÓN',fr:'VERSION',de:'VERSION'} as const)[activeLocale]} {appConfig.expo.version}</Text>
       </View>
     );

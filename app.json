@@ -15,7 +15,7 @@
     "userInterfaceStyle": "dark",
     "icon": "./assets/brand/icon.png",
     "splash": {
-      "image": "./assets/brand/splash.png",
+      "image": "./assets/brand/splash-tall.png",
       "resizeMode": "cover",
       "backgroundColor": "#5C313B"
     },
